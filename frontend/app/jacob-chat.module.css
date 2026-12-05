@@ -1,5 +1,7 @@
 /* Jacob's original paper, typography, date rules, turns and dock, scoped to
    Star's native Chat page rather than another document or application shell. */
+/* Stop browser pull-to-refresh at the viewport, not transcript-to-page chaining. */
+:global(html):has(.chat){overscroll-behavior-y:none}
 .chat{--paper:#f9f8f2;--soft:#e8edde;--accent:#2d5a45;--line:#ced4c7;--muted:#526457;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;flex:1;min-height:0;min-width:0;display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--paper);color:#203c31;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
 .chat button,.chat textarea{font:inherit;color:inherit}.chat button{min-height:44px;border:0;background:transparent;cursor:pointer;padding:7px 13px;font-weight:550}.chat button:hover{background:var(--soft)}.chat button:disabled{cursor:default;opacity:.5}.chat button:focus-visible,.chat textarea:focus-visible{outline:3px solid #9a6429;outline-offset:2px}
 /* Let transcript boundary gestures reach the page and its below-fold composer. */

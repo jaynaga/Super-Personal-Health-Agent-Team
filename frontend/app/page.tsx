@@ -97,9 +97,9 @@ export default function Home() {
   try {
    // Keep the original storage keys so existing demo sessions survive the rename.
    const saved=JSON.parse(localStorage.getItem('continuum-demo-v1')||'{}');
-   const staleFamily=saved.people?.some((p:Person)=>seedPeople.some(seed=>seed.id===p.id&&seed.full!==p.full));
+   const staleFamily=saved.people?.some((p:Person)=>seedPeople.some(seed=>seed.id===p.id&&(seed.full!==p.full||seed.age!==p.age||seed.dob!==p.dob)));
    const s=staleFamily?{}:saved;
-   const restoredPeople=s.people||seedPeople;
+   const restoredPeople=[...seedPeople,...(s.people||[]).filter((p:Person)=>!seedPeople.some(seed=>seed.id===p.id))];
    const restoredAccount=sessionStorage.getItem('continuum-demo-account');
    setPeople(restoredPeople);
    if(restoredAccount&&(restoredAccount===husband.id||restoredPeople.some((p:Person)=>p.id===restoredAccount))){

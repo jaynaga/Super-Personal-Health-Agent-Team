@@ -89,6 +89,25 @@ test('recognizes failure to wake while excluding ordinary schedule descriptions'
  }
 });
 
+test('current stroke reports take precedence over comparisons to a previous stroke', () => {
+ for (const text of ['Dad is having another stroke like last year', "Dad's having a stroke like his previous stroke", 'Could this be another stroke like last year?', 'Dad just had another stroke like last year']) {
+  assert.equal(askRaj(text).answer.emergency, true, text);
+ }
+ assert.notEqual(askRaj('Dad had a stroke last year').answer.emergency, true);
+});
+
+test('hypothetical dose-risk questions retain records without hiding actual overdoses', () => {
+ for (const text of ['Could the higher metformin dose cause an overdose?', 'Can this metformin dosage lead to an overdose?', 'Would metformin result in an overdose?']) {
+  const { answer } = askRaj(text);
+  assert.notEqual(answer.emergency, true, text);
+  assert.match(answer.text, /500 mg.*1,000 mg/, text);
+  assert.equal(answer.citations.length, 2, text);
+ }
+ for (const text of ['He overdosed', 'He may be overdosing', 'He took an overdose of metformin', 'Could this metformin dose cause an overdose? He is unresponsive.', 'He took extra metformin which could cause an overdose']) {
+  assert.equal(askRaj(text).answer.emergency, true, text);
+ }
+});
+
 test('does not save requests for information about medication changes', () => {
  for (const text of [
   'Explain why Dad stopped taking ibuprofen',

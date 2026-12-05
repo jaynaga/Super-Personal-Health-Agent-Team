@@ -13,11 +13,19 @@ test('mobile distinguishes routine stroke questions from current emergencies', (
   for (const question of ['How can Dad prevent another stroke?', 'What about his past stroke?', 'He had a stroke last year.']) {
     assert.notEqual(answerQuestion(question, raj).emergency, true, question);
   }
-  for (const question of ['Dad is having a stroke.', 'His face is drooping.', 'He is not breathing.']) {
+  for (const question of ['Dad is having a stroke.', 'Dad is having another stroke like last year.', 'His face is drooping.', 'He is not breathing.']) {
     const answer = answerQuestion(question, raj);
     assert.equal(answer.emergency, true, question);
     assert.equal(answer.sources, undefined);
   }
+});
+
+test('mobile keeps dose-risk questions source backed while alerting on reported overdoses', () => {
+  const answer = answerQuestion('Could the higher metformin dose cause an overdose?', raj);
+  assert.notEqual(answer.emergency, true);
+  assert.match(answer.text, /500 mg.*1,000 mg/);
+  assert.deepEqual(answer.sources, [0, 2]);
+  assert.equal(answerQuestion('He may be overdosing on metformin.', raj).emergency, true);
 });
 
 test('mobile findings adapt resource references to the correct source facilities', () => {

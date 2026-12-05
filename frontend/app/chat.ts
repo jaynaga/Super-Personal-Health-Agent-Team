@@ -20,15 +20,24 @@ const normalize = (text: string) => text.toLowerCase().replace(/[’‘]/g, "'")
 function mentionsAcuteStroke(text: string) {
  return text.split(/[.!?;]+|\b(?:and|but|however|yet)\b/).some(clause =>
   /\bstrokes?\b/.test(clause) &&
-  !/\b(?:prevent(?:s|ed|ing|ion|ive|ative)?|history of|risk (?:of|for) (?:having )?(?:(?:a|another) )?strokes?|strokes? risk|(?:past|prior|previous|remote) strokes?|last (?:year|month|week)(?:'s)?|(?:\d+|one|two|several|many) (?:days?|weeks?|months?|years?) ago|in (?:19|20)\d{2})\b/.test(clause)
+  (/(?:\b(?:is|are|am|might be|may be|could be)|'s) (?:having|experiencing) (?:(?:a|another|new) )?strokes?\b|\bjust had (?:(?:a|another) )?strokes?\b|\bcould (?:this|it|that) be (?:(?:a|another) )?strokes?\b/.test(clause) ||
+  !/\b(?:prevent(?:s|ed|ing|ion|ive|ative)?|history of|risk (?:of|for) (?:having )?(?:(?:a|another) )?strokes?|strokes? risk|(?:past|prior|previous|remote) strokes?|last (?:year|month|week)(?:'s)?|(?:\d+|one|two|several|many) (?:days?|weeks?|months?|years?) ago|in (?:19|20)\d{2})\b/.test(clause))
  );
+}
+
+function mentionsOverdose(text: string) {
+ return text.split(/[.!?;]+|\b(?:and|but|however|yet)\b/).some(clause => {
+  if (!/\boverdos(?:e[ds]?|ing)\b/.test(clause)) return false;
+  if (/\boverdos(?:ed|ing)\b|\b(?:took|taken|swallowed|ingested)\b/.test(clause)) return true;
+  return !/\b(?:could|can|would|might|may)\b.{0,100}\b(?:cause|lead to|result in)\b.{0,20}\boverdose\b/.test(clause);
+ });
 }
 
 export function isEmergency(text: string) {
  const q = normalize(text).trim();
  const cannotWake = /\b(?:(?:won'?t|will not|wouldn'?t|would not|can'?t|cannot|can not|couldn'?t|could not|didn'?t|did not|doesn'?t|does not) wake|(?:isn'?t|aren'?t|wasn'?t|weren'?t|not) waking)\b(?! (?:up )?(?:until\b|before\b|early\b|late\b|on time\b|at (?:his|her|their|my|the) (?:usual|normal|regular) time\b))/.test(q);
  const activeStroke = mentionsAcuteStroke(q);
- return cannotWake || activeStroke || /\b(?:chest (?:pains?|pressure|tightness)|(?:can'?t|cannot|couldn'?t) (?:breathe|breath)|not breathing|stop(?:s|ped|ping)? breathing|(?:trouble|difficult(?:y|ies)) breathing|shortness of breath|struggl(?:e[ds]?|ing) to breathe|gasp(?:s|ed|ing)? for air|chok(?:e[ds]?|ing)|unresponsive|unconscious|fac(?:e|ial)(?: (?:is|was))? droop(?:s|ed|ing)?|slurred speech|(?:sudden |one-sided )(?:weakness|numbness)|(?:severe|heavy|uncontrolled) bleeding|bleed(?:s|ing)? (?:heavily|(?:that )?won'?t stop)|seizures?|overdos(?:e[ds]?|ing))\b/.test(q);
+ return cannotWake || activeStroke || mentionsOverdose(q) || /\b(?:chest (?:pains?|pressure|tightness)|(?:can'?t|cannot|couldn'?t) (?:breathe|breath)|not breathing|stop(?:s|ped|ping)? breathing|(?:trouble|difficult(?:y|ies)) breathing|shortness of breath|struggl(?:e[ds]?|ing) to breathe|gasp(?:s|ed|ing)? for air|chok(?:e[ds]?|ing)|unresponsive|unconscious|fac(?:e|ial)(?: (?:is|was))? droop(?:s|ed|ing)?|slurred speech|(?:sudden |one-sided )(?:weakness|numbness)|(?:severe|heavy|uncontrolled) bleeding|bleed(?:s|ing)? (?:heavily|(?:that )?won'?t stop)|seizures?)\b/.test(q);
 }
 
 const questionStart = /^(?:please[ ,]+)?(?:what|when|where|which|why|how|who|whether|if|can|could|should|would|will|do|does|did|is|are|was|were|has|have|may|am|tell me|let me know|explain|describe|show me|summarize|clarify|confirm|check|find out)\b/i;

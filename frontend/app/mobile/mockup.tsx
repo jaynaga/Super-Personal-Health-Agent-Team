@@ -234,7 +234,7 @@ export default function MobileDemo() {
             <span className={s.groupLabel}>MAKE YOURSELF AT HOME</span><div className={s.menuGroup}>
               {clinicalAllowed && <button onClick={exportPatient}><span className={s.menuIcon}><ArrowDownToLine size={20}/></span><span><strong>Download demo patient</strong><small>Synthetic Patient-only FHIR bundle</small></span><ChevronRight size={17}/></button>}
               <button onClick={() => { setResetConfirm(false); setSheet('settings'); }}><span className={s.menuIcon}><Settings2 size={20}/></span><span><strong>Demo settings & help</strong><small>How it works, reset, and privacy</small></span><ChevronRight size={17}/></button>
-              <a href="/"><span className={s.menuIcon}><FileHeart size={20}/></span><span><strong>Open the web experience</strong><small>The full desktop mockup</small></span><ArrowUpRight size={17}/></a>
+              <a href="/mockup"><span className={s.menuIcon}><FileHeart size={20}/></span><span><strong>Open the web experience</strong><small>The full desktop mockup</small></span><ArrowUpRight size={17}/></a>
             </div><div className={s.privacyNote}><ShieldCheck size={25}/><h3>Your health. Your control.</h3><p>Patient-controlled sharing is the idea.<br/>Everything here is a synthetic simulation.</p></div>
           </>}
           <div className={s.pageFootnote}><span className={s.tinyDot}/>A thoughtful demo. Not a clinical service.</div>

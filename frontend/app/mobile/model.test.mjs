@@ -31,6 +31,9 @@ test('mobile keeps dose-risk questions source backed while alerting on reported 
   const denied = answerQuestion("Dad hasn't taken metformin. Could the higher dose cause an overdose?", raj);
   assert.notEqual(denied.emergency, true);
   assert.deepEqual(denied.sources, [0, 2]);
+  const untakenAmount = answerQuestion("Dad hasn't taken this much metformin yet. Could the higher dose cause an overdose?", raj);
+  assert.notEqual(untakenAmount.emergency, true);
+  assert.deepEqual(untakenAmount.sources, [0, 2]);
 });
 
 test('mobile findings adapt resource references to the correct source facilities', () => {

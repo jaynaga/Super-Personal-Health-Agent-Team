@@ -116,6 +116,15 @@ test('comparisons with previous intake do not deny a possible current overdose',
  }
 });
 
+test('an untaken amount remains hypothetical rather than a reported overdose', () => {
+ for (const statement of ["Dad hasn't taken this much metformin yet.", 'Dad has not taken that many metformin tablets.', 'Dad has not yet taken this much metformin.', 'Dad has never taken this much metformin yet.']) {
+  const { answer } = askRaj(`${statement} Could the higher dose cause an overdose?`);
+  assert.notEqual(answer.emergency, true, statement);
+  assert.match(answer.text, /500 mg.*1,000 mg/, statement);
+  assert.equal(answer.citations.length, 2, statement);
+ }
+});
+
 test('does not save requests for information about medication changes', () => {
  for (const text of [
   'Explain why Dad stopped taking ibuprofen',

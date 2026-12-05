@@ -30,10 +30,12 @@ function mentionsOverdose(text: string) {
  const reportedIntake = [...text.matchAll(/\b(?:took|taken|swallowed|ingested)\b/g)].some(mention => {
   const before = text.slice(0, mention.index);
   const after = text.slice(mention.index + mention[0].length);
-  const deniesIntake = /\b(?:(?:has|have|had|was|were|is|are|did)(?:n'?t| not)|not|never)(?: (?:yet|ever|actually|already|even|been))* $/.test(before);
-  // "Never taken this much before" compares amounts; it does not deny any intake.
-  const comparesAmount = /^ (?:this|that|so|as) (?:much|many)\b/.test(after);
-  return !deniesIntake || comparesAmount;
+  const denial = before.match(/\b(?:(?:has|have|had|was|were|is|are|did)(?:n'?t| not)|not|never)(?: (?:yet|ever|actually|already|even|been))* $/)?.[0];
+  const remainder = after.split(/[.!?;]+|\b(?:and|but|however)\b/)[0];
+  // A comparison with previous amounts leaves exposure open, unlike "hasn't taken this much yet".
+  const comparesPastAmount = /^ (?:this|that|so|as) (?:much|many)\b/.test(after) &&
+   (/\bnever\b/.test(denial || '') || /\bbefore\b/.test(remainder)) && !/\byet\b/.test(remainder);
+  return !denial || comparesPastAmount;
  });
  return text.split(/[.!?;]+|\b(?:and|but|however|yet)\b/).some(clause => {
   if (!/\boverdos(?:e[ds]?|ing)\b/.test(clause)) return false;

@@ -163,7 +163,7 @@ export default function MobileDemo() {
     setSheet('share');
   }
   function exportPatient() {
-    const dob = { maya: '1971-03-12', raj: '1926-11-02', leo: '2014-05-09' };
+    const dob = { maya: '1971-03-12', raj: '1946-11-02', leo: '2014-05-09' };
     const blob = new Blob([JSON.stringify({ resourceType: 'Bundle', type: 'collection', meta: { tag: [{ code: 'SYNTHETIC-DEMO' }] }, entry: [{ resource: { resourceType: 'Patient', id: selected, name: [{ text: profile.full }], birthDate: dob[selected] } }] }, null, 2)], { type: 'application/fhir+json' });
     const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = `star-mobile-${selected}-synthetic-patient.json`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); notify('Synthetic Patient FHIR bundle downloaded.');
   }

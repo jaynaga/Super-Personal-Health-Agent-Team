@@ -10,7 +10,7 @@ export type Source = { name: string; short: string; kind: string; count: number;
 export type Profile = { id: MemberId; name: string; full: string; age: number; dob: string; born?: string; residence?: string; role: string; initials: string; color: string; sources: Source[]; medications: Entry[]; conditions: Entry[]; labs: Entry[]; appointment: { day: string; month: string; date: string; title: string; time: string; place: string; clinician: string } };
 
 const rajSources: Source[] = facilities.map((f, i) => ({ ...f, clinician: f.doctor, rows: [
-  { label: 'Name', value: `${recordSources.raj[i].patientName || 'Grace Sebastien'} · November 2, 1926 · Salterra at Dunedin` },
+  { label: 'Name', value: `${recordSources.raj[i].patientName || 'Grace Sebastien'} · November 2, 1946 · Salterra at Dunedin` },
   ...recordSources.raj[i].resources.map(resource => ({ label: resource.type.startsWith('Medication') ? 'Medication' : resource.type === 'AllergyIntolerance' ? 'Allergy' : resource.type, value: resource.value })),
   ...(i === 0 ? [{ label: 'Lab', value: 'HbA1c 7.1% · Dec 2, 2026' }, { label: 'Lab', value: 'Creatinine 1.12 mg/dL · Dec 2, 2026' }] : []),
 ] }));

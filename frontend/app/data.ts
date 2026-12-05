@@ -1,7 +1,7 @@
 export type Person = { id: string; name: string; full: string; age: number; role: string; initials: string; color: string; dob: string; born?: string; residence?: string; sources: number; last: string; status: string };
 export const people: Person[] = [
  { id:'maya', name:'Simone', full:'Simone Hodge', age:55, role:'You', initials:'SH', color:'peach', dob:'March 12, 1971', sources:2, last:'Updated 2 hours ago', status:'All looking good' },
- { id:'raj', name:'Grace', full:'Grace Sebastien', age:100, role:'Mother', initials:'GS', color:'sage', dob:'November 2, 1926', born:'St. Thomas, USVI', residence:'Massac Nursing Home at Salterra at Dunedin', sources:3, last:'Updated 18 minutes ago', status:'2 items to review' },
+ { id:'raj', name:'Grace', full:'Grace Sebastien', age:80, role:'Mother', initials:'GS', color:'sage', dob:'November 2, 1946', born:'St. Thomas, USVI', residence:'Massac Nursing Home at Salterra at Dunedin', sources:3, last:'Updated 18 minutes ago', status:'2 items to review' },
  { id:'leo', name:'Malik', full:'Malik Hodge', age:12, role:'Son', initials:'MH', color:'lavender', dob:'May 9, 2014', sources:2, last:'Updated yesterday', status:'1 vaccine due' },
 ];
 export const husband: Person = { id:'desmond', name:'Desmond', full:'Desmond Hodge', age:57, role:'Husband', initials:'DH', color:'sage', dob:'August 21, 1969', sources:0, last:'Shared access', status:'Limited access' };

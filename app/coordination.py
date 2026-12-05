@@ -14,7 +14,7 @@ from .store import encode, now, one, rows, scoped, uid
 ZONE = ZoneInfo("America/New_York")
 PROVIDERS = {
     "prov_oakwood": {"name": "Oakwood primary care team", "practice": "Oakwood Family Practice", "specialty": "Primary care",
-                    "provider_ref": "SYN-NPI-1001", "networks": ["synthetic-silver-hmo", "synthetic-ppo"], "record": "rec_r_pcp"},
+                    "provider_ref": "SYN-NPI-1001", "networks": ["synthetic-silver-hmo", "synthetic-ppo"], "record": "rec_g_pcp"},
     "prov_chen": {"name": "Dr. Lily Chen", "practice": "Primary care clinic", "specialty": "Primary care",
                   "provider_ref": "SYN-NPI-1002", "networks": ["synthetic-ppo"], "record": "rec_a_pcp"},
 }

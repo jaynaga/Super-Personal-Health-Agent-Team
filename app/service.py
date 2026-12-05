@@ -38,8 +38,10 @@ class Service:
             elif (state["mode"] == "demo") != demo:
                 raise RuntimeError("Demo and wall-clock modes require separate databases")
             else:
-                existing = {r["id"] for r in db.execute("SELECT id FROM profiles")}
-                if missing := [pid for pid in PROFILES if pid not in existing]:
+                existing = {r["id"]: r["display_name"] for r in db.execute("SELECT id, display_name FROM profiles")}
+                if any(MEMBERS.get(pid, {}).get("display_name") != name for pid, name in existing.items()):
+                    seed(db, state["variant"], demo)  # A store seeded with a previous synthetic household.
+                elif missing := [pid for pid in PROFILES if pid not in existing]:
                     seed(db, state["variant"], demo, only=missing)  # A store created before these members existed.
                 if not one(db, "SELECT id FROM providers"):
                     seed_directory(db)

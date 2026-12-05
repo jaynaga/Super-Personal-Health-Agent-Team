@@ -68,11 +68,11 @@ def seed(db, variant="main", demo=True, only=None):
                 observation_type="sleep_duration", value=6.44, unit="h"),
         fixture("leo", "rec_l_wellchild", "ehr", "Willow Pediatrics", "clinical_encounter",
                 "2025-11-18T09:00:00-05:00", "Well child preventive visit. Seasonal influenza vaccine given."),
-        fixture("grace", "rec_r_cognitive", "ehr", "Massac Nursing Home", "clinical_fact", "2024-09-17T10:00:00-04:00",
+        fixture("grace", "rec_g_cognitive", "ehr", "Massac Nursing Home", "clinical_fact", "2024-09-17T10:00:00-04:00",
                 "Resident cognitive and functional assessment. Alzheimer's disease recorded. This diagnosis is not an incapacity determination."),
-        fixture("grace", "rec_r_pcp", "ehr", "Oakwood Family Practice", "clinical_fact", "2026-02-24T09:00:00-05:00",
+        fixture("grace", "rec_g_pcp", "ehr", "Oakwood Family Practice", "clinical_fact", "2026-02-24T09:00:00-05:00",
                 "Primary care provider: Oakwood primary care team, Oakwood Family Practice. Essential hypertension managed with amlodipine 5 mg once daily."),
-        fixture("grace", "rec_r_cardiology", "ehr", "Salterra at Dunedin", "clinical_encounter", "2026-03-17T10:00:00-04:00",
+        fixture("grace", "rec_g_cardiology", "ehr", "Salterra at Dunedin", "clinical_encounter", "2026-03-17T10:00:00-04:00",
                 "Quarterly care conference. Atrial fibrillation on apixaban 5 mg twice daily. Blood pressure 131/75 at the March wellness check."),
     ]
     if variant != "no_care_plan":
@@ -87,7 +87,7 @@ def seed(db, variant="main", demo=True, only=None):
                            ("daniel", "msg_b_read", "I read a book every evening before bed."),
                            ("emma", "msg_c_soccer", "I play soccer after school on Tuesdays."),
                            ("ruth", "msg_d_walk", "I walk around the block after lunch most days."),
-                           ("grace", "msg_r_walk", "I walk the garden path at Salterra after lunch most days."),
+                           ("grace", "msg_g_walk", "I walk the garden path at Salterra after lunch most days."),
                            ("maya", "msg_m_yoga", "I keep a water bottle at my desk to drink more during the workday."),
                            ("leo", "msg_l_chess", "I go to chess club on Thursdays.")]:
         if pid not in members:
@@ -110,9 +110,9 @@ def seed(db, variant="main", demo=True, only=None):
 # A synthetic upstream clinical feed. Records become available at their timestamp and are pulled by `sync`,
 # from both the scheduled worker and the presenter control, through the same idempotent ingestion path.
 UPSTREAM = [
-    fixture("grace", "upstream_r_bmp", "ehr", "Salterra at Dunedin", "clinical_fact", "2026-04-14T07:00:00-04:00",
+    fixture("grace", "upstream_g_bmp", "ehr", "Salterra at Dunedin", "clinical_fact", "2026-04-14T07:00:00-04:00",
             "Monthly resident wellness check. Blood pressure 134/76."),
-    fixture("grace", "upstream_r_followup", "ehr", "Heart & Vascular Center", "care_plan", "2026-04-14T07:30:00-04:00",
+    fixture("grace", "upstream_g_followup", "ehr", "Heart & Vascular Center", "care_plan", "2026-04-14T07:30:00-04:00",
             "Care coordination note. Blood pressure readings have trended up since February on amlodipine 5 mg. "
             "Arrange a primary care follow-up within 14 days for a blood pressure recheck.",
             care_plan_items=[dict(external_item_id="pcp-recheck-1", action_type="arrange_followup",

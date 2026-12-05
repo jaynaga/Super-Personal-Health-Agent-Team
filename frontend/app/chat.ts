@@ -47,9 +47,9 @@ export function messageCitations(profile: string, message: ChatMessage): Citatio
  if (message.emergency) return [];
  if (message.citations) return message.citations;
  if (!message.sources?.length) return [];
- if (profile === 'raj' && message.text.includes('may increase bleeding risk')) return [cite(1, 0), cite(0, 2)];
- if (profile === 'raj' && message.text.includes('records disagree on metformin')) return [cite(0, 0), cite(2, 0)];
- if (profile === 'raj' && message.text.includes('conflicting penicillin allergy')) return [cite(0, 0, 4), cite(2, 0, 3)];
+ if (profile === 'raj' && message.text.includes('fell on October 14')) return [cite(2, 4, 5, 6), cite(0, 5), cite(3, 2), cite(1, 2)];
+ if (profile === 'raj' && message.text.includes('carried over from Massac')) return [cite(0, 4), cite(2, 6), cite(3, 3)];
+ if (profile === 'raj' && message.text.includes('takes apixaban 5 mg twice daily')) return [cite(0, 1), cite(1, 1, 2), cite(2, 1)];
  if (profile === 'leo') return [cite(0, 0, 1)];
  if (profile === 'maya') return [cite(0, 0, 1)];
  return [];
@@ -59,28 +59,30 @@ type Topic = { match: RegExp; text: string; citations: Citation[] };
 const recordTopics: Record<string, Topic[]> = {
  raj: [
   {
-   match: /\b(?:interact\w*|blood thinner|apixaban|ibuprofen|nsaids?|anticoagulant)\b/,
-   text: 'There is a combination worth checking with Mom’s care team. Her cardiology record lists apixaban (a blood thinner), while Oakwood’s medication list includes ibuprofen (an NSAID). Taking an NSAID with apixaban may increase bleeding risk.\n\nAsk her doctor or pharmacist to review these together before she takes ibuprofen. Do not stop or change prescribed medicines based on this chat.',
-   citations: [cite(1, 0), cite(0, 2)],
+   match: /\b(?:falls?|fell|fallen|hip|discharge\w*|hospital|emergency|outstanding|happened|summary|summarize|overview)\b/,
+   text: 'Grandma fell on October 14 and was seen in Riverside’s emergency department with a left hip contusion. She stayed overnight for observation and returned to Salterra at Dunedin on October 16. Salterra did a safety review on October 20, Oakwood saw her on October 22, and Heart & Vascular reviewed her anticoagulation on November 4.\n\nStill outstanding: the meclizine discrepancy awaits prescriber review, and the physical therapy fall prevention evaluation hasn’t been arranged.',
+   citations: [cite(2, 4, 5, 6), cite(0, 5), cite(3, 2), cite(1, 2)],
   },
   {
-   match: /\b(?:metformin|dos(?:e|es|age)|conflicts?|summary|summarize|overview)\b/,
-   text: 'Oakwood lists metformin 500 mg twice daily, while Riverside’s discharge lists 1,000 mg twice daily. Star keeps both values rather than selecting a dose. Please confirm the intended dose with her clinician.',
-   citations: [cite(0, 0), cite(2, 0)],
+   match: /\b(?:meclizine|discrepanc\w*|reconcil\w*|flagged|conflicts?|summary|summarize|overview)\b/,
+   text: 'Salterra’s medication list includes meclizine 12.5 mg as needed for dizziness, carried over from Massac Nursing Home. Riverside’s October 16 discharge list does not include it. Star flagged the difference and changed nothing; prescriber review at Oakwood is still in progress.\n\nDo not stop or change medicines based on this chat.',
+   citations: [cite(0, 4), cite(2, 6), cite(3, 3)],
   },
   {
-   match: /\b(?:penicillin|allerg\w+|conflicts?|summary|summarize|overview)\b/,
-   text: 'Oakwood reports a penicillin rash, while Riverside lists no known allergies. Please confirm the allergy information with her care team.',
-   citations: [cite(0, 4), cite(2, 3)],
+   match: /\b(?:apixaban|blood thinner|anticoagula\w*|interact\w*|bleed\w*)\b/,
+   text: 'Grandma takes apixaban 5 mg twice daily, a blood thinner listed by Salterra, Heart & Vascular and Riverside. After her fall, Heart & Vascular reviewed her anticoagulation on November 4.\n\nAsk her cardiology team or pharmacist about bleeding risk. Do not stop or change prescribed medicines based on this chat.',
+   citations: [cite(0, 1), cite(1, 1, 2), cite(2, 1)],
   },
  ],
  leo: [
-  { match: /\b(?:vaccin\w*|immuniz\w*|flu|influenza|summary|summarize|overview)\b/, text: 'Malik’s synthetic pediatric record shows an influenza vaccine is due. Confirm the vaccine schedule with his pediatrician.', citations: [cite(0, 0)] },
-  { match: /\b(?:visit|appointment|pediatrician|summary|summarize|overview)\b/, text: 'Malik’s next well-child visit is December 12. Confirm appointment details with his pediatrician.', citations: [cite(0, 1)] },
+  { match: /\b(?:vaccin\w*|immuniz\w*|shots?|flu|influenza|up to date|summary|summarize|overview)\b/, text: 'Leo’s record shows a flu vaccine each fall through November 18, 2025, but no 2026–27 seasonal flu vaccine is documented. Ask Willow Pediatrics whether it is due. A school immunization certificate was requested on November 25.', citations: [cite(0, 0, 3, 4)] },
+  { match: /\b(?:grow\w*|height|weight|bmi|wellness|well.child|visit|summary|summarize|overview)\b/, text: 'At his November 17, 2026 well-child visit at Willow Pediatrics, Leo measured 51.5 in and 59.5 lb (BMI 15.8). Growth percentiles aren’t calculated in this demo.', citations: [cite(0, 1, 2)] },
+  { match: /\b(?:wrist|sprain\w*|injur\w*|urgent care|ibuprofen)\b/, text: 'Leo was seen at Riverside urgent care for a wrist sprain on March 21, 2026, took ibuprofen as needed for a week, and had a recheck at Willow Pediatrics on April 2.', citations: [cite(1, 0, 1, 2)] },
  ],
  maya: [
-  { match: /\b(?:wellness|visit|appointment|summary|summarize|overview)\b/, text: 'Your synthetic primary care record includes an annual wellness visit. You can bring questions about follow-up care to your clinician.', citations: [cite(0, 1)] },
-  { match: /\b(?:supplements?|vitamin d|medications?|summary|summarize|overview)\b/, text: 'Your synthetic record lists vitamin D as a supplement. Check with your clinician before making changes.', citations: [cite(0, 0)] },
+  { match: /\b(?:sleep\w*|hydrat\w*|water|headaches?|migraines?|trends?|summary|summarize|overview)\b/, text: 'Since your May 12 migraine follow-up, your monthly averages moved from 6.5 hours of sleep, 1,658 mL of water and 6 headache days in January to 7.1 hours, 2,271 mL and 3 headache days in November. Headache days were more likely after short-sleep and low-water days. This is a pattern in your own data, not a diagnosis.', citations: [cite(1, 0, 1, 2), cite(0, 2)] },
+  { match: /\b(?:medications?|meds|sumatriptan|summary|summarize|overview)\b/, text: 'Oakwood lists sumatriptan 50 mg as needed for migraine. Check with your clinician before making changes.', citations: [cite(0, 0, 1)] },
+  { match: /\b(?:visit|appointment|annual|physical|ask)\b/, text: 'Your 2027 annual preventive visit at Oakwood isn’t scheduled yet; the reminder is due by February 15, 2027. Your last check-in was a November 10 telehealth visit about your headache plan.', citations: [cite(0, 3)] },
  ],
 };
 
@@ -90,7 +92,7 @@ const noteTopics = [
  /\b(?:goals?|exercise|walks?|walking)\b/,
  /\b(?:medications?|meds|taking|stopped|started)\b/,
 ];
-const commonWords = new Set('about after before could mom does from have leo maya raj rajesh said should taking that their them there these they this what when which while will with would your'.split(' '));
+const commonWords = new Set('about after before could does from grace grandma have leo maya said should taking that their them there these they this what when which while will with would your'.split(' '));
 const keywords = (text: string) => normalize(text).match(/\b[a-z]{4,}\b/g)?.filter(word => !commonWords.has(word)) || [];
 
 function findNotes(question: string, notes: string[]) {
@@ -104,13 +106,11 @@ function findNotes(question: string, notes: string[]) {
 }
 
 const relationshipNames: Record<string, string[]> = {
+ grandmother: ['grandmother', 'grandma', 'granny', 'nana'],
  mother: ['mother', 'mom', 'mum', 'mama', 'parent'],
- parent: ['parent'],
- son: ['son', 'child', 'kid'],
- daughter: ['daughter', 'child', 'kid'],
+ father: ['father', 'dad', 'papa', 'parent'],
  child: ['child', 'kid'],
  partner: ['partner', 'spouse'],
- husband: ['husband', 'partner', 'spouse'],
 };
 
 function profileMention(text: string, member: Person) {

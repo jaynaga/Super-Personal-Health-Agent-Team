@@ -19,9 +19,9 @@ type Props = {
 };
 
 const suggestions: Record<string, string[]> = {
- raj: ['Is Mom taking anything that interacts with her new blood thinner?', 'Why are there two metformin doses?', 'Summarize Mom’s record for her next appointment.'],
- leo: ['Which vaccines is Malik due for?', 'Summarize Malik’s health record.'],
- maya: ['Can you summarize my health record?', 'What should I ask at my next visit?'],
+ raj: ['What happened with Grandma’s fall and what is still outstanding?', 'Why is meclizine flagged?', 'Is Grandma on a blood thinner?'],
+ leo: ['Is Leo up to date on his shots?', 'How is Leo growing?'],
+ maya: ['Has my sleep or hydration changed since May, and do my headaches track with it?', 'What should I ask at my next visit?'],
 };
 
 export default function HealthChat({ person, people, messages, notes, drafts, updateDraft, setMessages, setNotes, facilities, openCitation, mark, avatar }: Props) {

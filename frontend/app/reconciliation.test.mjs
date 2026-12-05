@@ -18,9 +18,10 @@ test('demographic evidence preserves the recorded name and exact patient IDs', (
   { facility:0, resources:['1-0'] },
   { facility:1, resources:['2-0'] },
   { facility:2, resources:['3-0'] },
+  { facility:3, resources:['4-0'] },
  ]);
- assert.match(source.resources.find(resource => resource.id === '1-6').value, /bronchitis/i);
- assert.match(source.resources.find(resource => resource.id === '1-7').value, /diabetes/i);
+ assert.match(source.resources.find(resource => resource.id === '1-5').value, /meclizine/i);
+ assert.match(recordSources.raj[2].resources.find(resource => resource.id === '3-5').value, /accidental fall/i);
 });
 
 test('resource lookup groups several entries in one source and ignores unknown IDs', () => {
@@ -50,17 +51,18 @@ test('modern decisions and builds take precedence over legacy values after Undo'
 
 test('keeping a duplicate separate expands only that grouping with one citation per row', () => {
  const drugs = expandRecordRows(medications, { brand:'kept-separate', code:'accepted' });
- assert.deepEqual(drugs.slice(1, 3).map(row => [row.name, row.sources]), [
-  ['Lipitor', ['1-2']],
-  ['Atorvastatin', ['2-2']],
+ assert.deepEqual(drugs.slice(1, 4).map(row => [row.name, row.sources]), [
+  ['Apixaban', ['1-2']],
+  ['Apixaban', ['2-2']],
+  ['Apixaban', ['3-2']],
  ]);
- assert.equal(drugs.length, medications.length + 1);
+ assert.equal(drugs.length, medications.length + 2);
  assert.equal(expandRecordRows(conditions, { brand:'kept-separate' }).length, conditions.length);
 
  const diagnoses = expandRecordRows(conditions, { code:'kept-separate' });
  assert.deepEqual(diagnoses.slice(0, 2).map(row => [row.detail, row.sources]), [
-  ['ICD-10 E11.9', ['1-7']],
-  ['SNOMED 44054006', ['3-5']],
+  ['Riverside emergency department', ['3-5']],
+  ['Oakwood post discharge visit reason', ['4-3']],
  ]);
  assert.equal(diagnoses.length, conditions.length + 1);
  for (const row of [...drugs, ...diagnoses]) {
@@ -71,8 +73,8 @@ test('keeping a duplicate separate expands only that grouping with one citation 
 test('accepting or undoing offers the original combined rows with both citations', () => {
  assert.deepEqual(expandRecordRows(medications, { brand:'accepted' }), expandRecordRows(medications, {}));
  assert.deepEqual(expandRecordRows(conditions, { code:'accepted' }), expandRecordRows(conditions, {}));
- assert.deepEqual(expandRecordRows(medications, { brand:'accepted' })[1].sources, ['1-2', '2-2']);
- assert.deepEqual(expandRecordRows(conditions, { code:'accepted' })[0].sources, ['1-7', '3-5']);
+ assert.deepEqual(expandRecordRows(medications, { brand:'accepted' })[1].sources, ['1-2', '2-2', '3-2']);
+ assert.deepEqual(expandRecordRows(conditions, { code:'accepted' })[0].sources, ['3-5', '4-3']);
 });
 
 test('restored reviews keep grouped rows merged and survive another restore', () => {

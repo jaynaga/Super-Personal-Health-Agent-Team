@@ -165,7 +165,7 @@ export default function LiveCare({ person, actor, health, mark, avatar, notify, 
     {summary && <div className="aside-card"><div className="section-heading"><h3>Visit summary</h3><button className="icon-button" aria-label="Close visit summary" onClick={() => setSummary(null)}><X size={14}/></button></div><small>{summary.patient} · {summary.appointment}</small>{summary.items.map((item, i) => <div className="memory-item" key={i}><span className="tiny-dot sage"/><p>{item.text}<small>{item.section}{item.source_name ? ` · ${item.source_name}` : ''}</small></p></div>)}</div>}
     <div className="aside-card memory">
      <div className="section-heading"><span className="round-icon sage"><BookOpen size={19}/></span><span className="badge neutral">{person.name}’s context</span></div>
-     <h3>What Strong knows</h3><p>Facts the care agent has remembered, each linked to its source. Correct them in the conversation.</p>
+     <h3>What Star knows</h3><p>Facts the care agent has remembered, each linked to its source. Correct them in the conversation.</p>
      {memory.length ? memory.map(item => <div className="memory-item" key={item.id}><span className="tiny-dot sage"/><p>{item.content}<small>{item.kind} · {item.category.replaceAll('_', ' ')}</small></p><div className="memory-actions"><button type="button" aria-label="Open source record" onClick={() => openSource(item.source_id)}><FileText size={13}/></button></div></div>) : <p>Nothing remembered yet.</p>}
     </div>
     {health.demo_mode && <div className="aside-card">

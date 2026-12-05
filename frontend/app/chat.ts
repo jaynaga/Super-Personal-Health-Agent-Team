@@ -65,7 +65,7 @@ const recordTopics: Record<string, Topic[]> = {
   },
   {
    match: /\b(?:metformin|dos(?:e|es|age)|conflicts?|summary|summarize|overview)\b/,
-   text: 'Oakwood lists metformin 500 mg twice daily, while Riverside’s discharge lists 1,000 mg twice daily. Strong keeps both values rather than selecting a dose. Please confirm the intended dose with his clinician.',
+   text: 'Oakwood lists metformin 500 mg twice daily, while Riverside’s discharge lists 1,000 mg twice daily. Star keeps both values rather than selecting a dose. Please confirm the intended dose with his clinician.',
    citations: [cite(0, 0), cite(2, 0)],
   },
   {
@@ -138,7 +138,7 @@ export function answerChat(question: string, person: Person, people: Person[], n
  if (other) return { answer: { role: 'assistant', text: `This chat only uses ${person.name}’s profile. Switch to ${other.name} to ask about that person’s records or save a note for them.` } };
 
  const note = extractCareNote(question);
- if (note) return { note, answer: { role: 'assistant', text: `I’ve saved this to ${person.name}’s “What Strong knows” panel as a caregiver-reported note, not a verified clinical record. You can edit or delete it there.` } };
+ if (note) return { note, answer: { role: 'assistant', text: `I’ve saved this to ${person.name}’s “What Star knows” panel as a caregiver-reported note, not a verified clinical record. You can edit or delete it there.` } };
 
  const topics = (recordTopics[person.id] || []).filter(topic => topic.match.test(q));
  const relevant = findNotes(question, notes);
@@ -147,7 +147,7 @@ export function answerChat(question: string, person: Person, people: Person[], n
   citations.set(source, [...new Set([...(citations.get(source) || []), ...rows])]);
  }
  const parts = topics.map(topic => topic.text);
- if (relevant.length) parts.push(`From “What Strong knows” (caregiver-reported, not a clinical record): ${relevant.map(text => `“${text}”`).join(' · ')}`);
+ if (relevant.length) parts.push(`From “What Star knows” (caregiver-reported, not a clinical record): ${relevant.map(text => `“${text}”`).join(' · ')}`);
  if (!parts.length) parts.push(`I couldn’t find an answer in ${person.name}’s demo records or care notes. Ask a more specific question or check with the care team.`);
  return { answer: { role: 'assistant', text: parts.join('\n\n'), ...(citations.size ? { citations: [...citations].map(([source, rows]) => ({ source, rows })) } : {}) } };
 }

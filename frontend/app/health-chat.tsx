@@ -120,7 +120,7 @@ export default function HealthChat({ person, people, messages, notes, drafts, up
      return <div key={index} className={`chat-message ${message.role}`}>
       <span className={message.role === 'assistant' ? 'assistant-avatar' : 'user-chat-avatar'}>{message.role === 'assistant' ? <Sparkles size={16}/> : avatar}</span>
       <div>
-       {message.role === 'assistant' && <span className="answer-label">STRONG · SIMULATED AI</span>}
+       {message.role === 'assistant' && <span className="answer-label">STAR · SIMULATED AI</span>}
        <div className="message-content">{message.text.split('\n\n').map((paragraph, i) => <p key={i}>{paragraph}</p>)}</div>
        {!!citations.length && <div className="answer-sources">
         <small>FROM THE ORIGINAL RECORDS · {citations.length} {citations.length === 1 ? 'SOURCE' : 'SOURCES'}</small>
@@ -147,7 +147,7 @@ export default function HealthChat({ person, people, messages, notes, drafts, up
   <aside>
    <div className="aside-card memory">
     <div className="section-heading"><span className="round-icon sage"><BookOpen size={19}/></span><span className="badge neutral">{person.name}’s context</span></div>
-    <h3>What Strong knows</h3><p>The little details make care personal. These notes are kept only for {person.name}.</p>
+    <h3>What Star knows</h3><p>The little details make care personal. These notes are kept only for {person.name}.</p>
     {notes.map((note, index) => {
      if (editing?.profile === id && editing.index === index) return <form key={index} className="memory-edit" onSubmit={event => {
       event.preventDefault();

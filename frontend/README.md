@@ -1,4 +1,4 @@
-# Strong
+# Star
 
 A clickable UI mockup for a calmer way to manage your family's health. All people, records, identity checks, network activity, and AI responses are synthetic simulations. No real clinical decisions or live integrations are provided.
 
@@ -19,7 +19,7 @@ See DEMO_SCRIPT.md for the walkthrough and pitch content.
 
 ## Care agent backend
 
-When the FastAPI app in the repository root is running, Strong connects to it automatically:
+When the FastAPI app in the repository root is running, Star connects to it automatically:
 
 ```sh
 # repository root
@@ -36,12 +36,12 @@ The Next.js server proxies `/api/*` to `BACKEND_URL` (default `http://127.0.0.1:
 When connected (top bar shows “Care agent”):
 
 - Health chat sends messages to `POST /v1/profiles/{id}/chat` and renders the persisted conversation, proactive care updates, and request status messages.
-- Care updates offer **Help arrange it**: Strong reads simulated appointment options, shows the exact request, and sends it only after **Approve and send** (with the reviewed revision). Demo mode adds simulated provider confirmation and a source-backed visit summary.
+- Care updates offer **Help arrange it**: Star reads simulated appointment options, shows the exact request, and sends it only after **Approve and send** (with the reviewed revision). Demo mode adds simulated provider confirmation and a source-backed visit summary.
 - Evidence chips and remembered facts open the original backend source record.
 - Household reminders and notifications include open backend tasks.
 - Demo controls advance the clock, sync new records, and reset backend data.
 
-If the backend is unreachable, Strong falls back to the built-in fixture answers. Records, sources, and access screens still use the seeded frontend fixtures.
+If the backend is unreachable, Star falls back to the built-in fixture answers. Records, sources, and access screens still use the seeded frontend fixtures.
 
 ## Deployment
 

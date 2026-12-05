@@ -105,8 +105,10 @@ def household_view(actor):
 
 
 def mentioned_members(actor, message):
-    """Household members other than the acting user named in a message, by first name or relationship word."""
+    """Other household members named by current first name, stable legacy ID or relationship."""
     text = message.lower()
-    found = {pid for pid, m in MEMBERS.items() if re.search(rf"\b{m['display_name'].split()[0].lower()}\b", text)}
+    found = {pid for pid, m in MEMBERS.items()
+             if any(re.search(rf"\b{re.escape(name)}\b", text)
+                    for name in {m["display_name"].split()[0].lower(), pid})}
     found |= {pid for word, pid in ALIASES.get(actor, {}).items() if re.search(rf"\b{re.escape(word)}['’]?s?\b", text)}
     return found - {actor}

@@ -84,6 +84,18 @@ def test_unknown_acting_user_is_rejected(c):
     assert c.get("/v1/profiles/sarah/sources", headers=as_user("mallory")).status_code == 401
 
 
+@pytest.mark.parametrize("name", ["Emily", "Maya"])
+def test_renamed_caregiver_is_not_recorded_as_graces_preference(c, name):
+    path = "/v1/profiles/grace/memory?kind=episodic"
+    before = c.get(path, headers=as_user("grace")).json()
+    contexts = list(c.app.state.service.model.contexts)
+    reply = say(c, "grace", "grace", f"{name} prefers afternoon appointments", "named-caregiver").json()
+    assert reply["extraction_status"] == "access_refused" and not reply["extracted_memory_ids"]
+    assert c.get(path, headers=as_user("grace")).json() == before
+    assert c.app.state.service.model.contexts == contexts
+    assert access.mentioned_members("emily", f"{name} prefers afternoon appointments") == set()
+
+
 def test_restricted_source_evidence(c):
     res = c.get("/v1/profiles/sarah/sources/rec_a_discharge", headers=as_user("emma"))
     assert res.status_code == 403 and "asthma" not in res.text

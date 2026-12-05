@@ -96,7 +96,9 @@ export default function Home() {
  useEffect(()=>{
   try {
    // Keep the original storage keys so existing demo sessions survive the rename.
-   const s=JSON.parse(localStorage.getItem('continuum-demo-v1')||'{}');
+   const saved=JSON.parse(localStorage.getItem('continuum-demo-v1')||'{}');
+   const staleFamily=saved.people?.some((p:Person)=>seedPeople.some(seed=>seed.id===p.id&&seed.full!==p.full));
+   const s=staleFamily?{}:saved;
    const restoredPeople=s.people||seedPeople;
    const restoredAccount=sessionStorage.getItem('continuum-demo-account');
    setPeople(restoredPeople);

@@ -45,7 +45,7 @@ export type DemoState = {
   activity: { member: MemberId; text: string; time: string }[];
 };
 // Keep the original namespace so the rename preserves saved demo state.
-export const storageKey = 'continuum-mobile-v1';
+export const storageKey = 'continuum-mobile-v2';
 export function localDateKey(date = new Date()): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }

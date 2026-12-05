@@ -16,7 +16,7 @@ ROLES = {
 }
 
 MEMBERS = {
-    "emily": {"display_name": "Emily Sebasten", "role": "account_owner", "household_id": "sebasten"},
+    "emily": {"display_name": "Maya Sebastian", "role": "account_owner", "household_id": "sebasten"},
     "grace": {"display_name": "Grace Sebasten", "role": "care_recipient", "household_id": "sebasten"},
     "leo": {"display_name": "Leo Sebasten", "role": "child_member", "household_id": "sebasten"},
     "sarah": {"display_name": "Sarah Morgan", "role": "account_owner", "household_id": "morgan"},

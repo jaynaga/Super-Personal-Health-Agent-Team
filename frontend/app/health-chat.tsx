@@ -100,7 +100,7 @@ export default function HealthChat({ person, people, messages, notes, drafts, up
   <section className="chat-card">
    <div className="chat-header">
     <span className="sparkle-box"><Sparkles size={19}/></span>
-    <span><strong>Health chat</strong><small>Grounded in {person.name}’s records, made for real life.</small></span>
+    <span><strong>Chat</strong><small>Grounded in {person.name}’s records, made for real life.</small></span>
     <span className="badge neutral">AI · simulated</span>
     <button className="icon-button" aria-label="Clear this conversation" onClick={clearConversation}><Trash2 size={15}/></button>
    </div>

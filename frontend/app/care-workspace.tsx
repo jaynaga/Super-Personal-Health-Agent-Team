@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Activity, ArrowUpRight, Bell, CalendarDays, ChevronRight, FileHeart, FileText, Heart, House, Star, Loader2, LockKeyhole, MessageCircle, Phone, RefreshCw, Send, ShieldCheck, Sparkles, UsersRound, X } from 'lucide-react';
+import { Activity, ArrowUpRight, Bell, CalendarDays, ChevronRight, FileHeart, FileText, Heart, House, Star, Loader2, LockKeyhole, MessageCircle, Phone, RefreshCw, ShieldCheck, Sparkles, UsersRound, X } from 'lucide-react';
 import { careApiConfigured, careApiUrl, CareApiError, createCareClient, type CareTask, type Coordination, type Health, type Household, type Identity, type Snapshot, type Source, type VisitSummary } from './care-api';
-import { canRetrySavedMessage, savedMessageActor } from './care-messages';
+import JacobChat from './jacob-chat';
+import { canRetrySavedMessage } from './care-messages';
 import { careStamp as stamp } from './care-dates';
 import WearableDashboard from './care-wearable-dashboard';
 import CareDialogContent, { type CareModal } from './care-dialog-content';
@@ -12,7 +13,7 @@ import s from './care-workspace.module.css';
 type View = 'home' | 'records' | 'chat' | 'care' | 'access';
 type Scoped<T> = { key: string; value: T };
 type Modal = CareModal;
-const views = [{ id: 'home', label: 'My household', icon: House }, { id: 'records', label: 'Health records', icon: FileHeart }, { id: 'chat', label: 'Health chat', icon: MessageCircle }, { id: 'care', label: 'Care plan', icon: CalendarDays }, { id: 'access', label: 'Access & consent', icon: ShieldCheck }] as const;
+const views = [{ id: 'home', label: 'My household', icon: House }, { id: 'records', label: 'Health records', icon: FileHeart }, { id: 'chat', label: 'Chat', icon: MessageCircle }, { id: 'care', label: 'Care plan', icon: CalendarDays }, { id: 'access', label: 'Access & consent', icon: ShieldCheck }] as const;
 const pretty = (value: string) => value.replaceAll('_', ' ').toLowerCase().replace(/^./, c => c.toUpperCase());
 const nameFirst = (value: string) => value.split(' ')[0];
 const initials = (value: string) => value.split(' ').map(x => x[0]).slice(0, 2).join('');
@@ -47,9 +48,8 @@ function ConnectedWorkspace({ mobile }: { mobile: boolean }) {
   const [options, setOptions] = useState<Scoped<Record<string, Coordination>> | null>(null);
   const [modalState, setModal] = useState<Scoped<Modal> | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
-  const messageList = useRef<HTMLDivElement>(null);
-  const sourceSequence = useRef(0);
   const pendingChat = useRef<{ key: string; text: string; id: string } | null>(null);
+  const sourceSequence = useRef(0);
   const key = `${actor}:${profile}`;
   const scope = useRef(key);
   scope.current = key;
@@ -64,7 +64,6 @@ function ConnectedWorkspace({ mobile }: { mobile: boolean }) {
   const canAct = Boolean(selected?.permissions.includes('act'));
   const ready = Boolean(data && selected && !currentError && !working);
   const api = createCareClient(careApiUrl, actor);
-  const names = Object.fromEntries(identities.map(i => [i.id, i.display_name]));
 
   useEffect(() => {
     const controller = new AbortController();
@@ -116,10 +115,6 @@ function ConnectedWorkspace({ mobile }: { mobile: boolean }) {
     if (!modal && element?.open) element.close();
   }, [modal]);
 
-  useEffect(() => {
-    if (view === 'chat' && messageList.current) messageList.current.scrollTop = messageList.current.scrollHeight;
-  }, [key, view, data?.messages.at(-1)?.id]);
-
   function clearPatient() {
     sourceSequence.current++; setSnapshot(null); setModal(null); setChatContext(null); setOptions(null); setError(null); setNotice(null); setDraft(''); pendingChat.current = null;
   }
@@ -149,23 +144,32 @@ function ConnectedWorkspace({ mobile }: { mobile: boolean }) {
       if (scope.current === activeKey && sourceSequence.current === sequence) setModal({ key: activeKey, value: { kind: 'source', value } });
     } catch (e) { if (scope.current === activeKey && sourceSequence.current === sequence) setNotice({ key: activeKey, value: failure(e) }); }
   }
-  const sourceButton = (id: string, label = 'View source') => <button type="button" className={s.source} onClick={() => void openSource(id)}><FileText size={13}/>{label}<ArrowUpRight size={12}/></button>;
 
   async function send(text = draft, existingId?: string) {
     text = text.trim();
     if (!text || !ready) return;
     if (existingId && (!data || !canRetrySavedMessage(data.messages.find(message => message.role === 'user' && message.client_id === existingId), actor, profile, data.sources, identities))) return;
+    // Keep the same client ID on transport failure: Jacob's backend may have
+    // saved the message even if its response never reached this browser.
     const pending = pendingChat.current;
     const id = existingId || (pending?.key === key && pending.text === text ? pending.id : crypto.randomUUID());
     pendingChat.current = { key, text, id };
-    const sent = await act('Sending your message', async () => { await api.chat(profile, text, id); return 'Message saved to this profile.'; });
-    if (sent && scope.current === key) { pendingChat.current = null; setDraft(current => current.trim() === text ? '' : current); }
+    const activeKey = key;
+    const sent = await act('Waiting for STAR', async () => {
+      await api.chat(profile, text, id);
+      return 'Message saved to this profile.';
+    });
+    if (sent && scope.current === activeKey) {
+      pendingChat.current = null;
+      setDraft(current => current.trim() === text ? '' : current);
+    }
   }
+  const sourceButton = (id: string, label = 'View source') => <button type="button" className={s.source} onClick={() => void openSource(id)}><FileText size={13}/>{label}<ArrowUpRight size={12}/></button>;
 
   function taskCard(task: CareTask) {
     const found = choices[task.id];
     const approvalReady = task.evidence_current && (!task.requires_slot || Boolean(task.request_status));
-    return <article className={s.item} key={task.id}>
+    return <article className={view === 'chat' ? s.nativeUpdate : s.item} key={task.id}>
       <div className={s.row}><span className={`${s.tag} ${task.state === 'PROPOSED' ? s.warm : ''}`}>{({ ready_for_approval: 'Ready for your approval', calling: 'Calling the clinic', waiting: 'Waiting for confirmation', confirmed: 'Appointment confirmed', unable_to_confirm: 'Unable to confirm appointment' }[task.stage || '']) || humanState(task.state)}</span><small>Due {task.due_date}</small></div>
       <h3>{task.title}</h3>
       <details open={task.state === 'PROPOSED'}><summary>Review the exact appointment request</summary><p className={s.prewrap}>{task.draft}</p></details>
@@ -196,7 +200,7 @@ function ConnectedWorkspace({ mobile }: { mobile: boolean }) {
     setView('chat');
   }
 
-  return <div className={`${s.workspace} ${mobile ? s.phone : ''}`}>
+  return <div className={`${s.workspace} ${mobile ? s.phone : ''} ${view === 'chat' ? s.chatPage : ''}`}>
     <aside className={s.sidebar}><a href={mobile ? '/mobile' : '/'} className={s.brand}><Star size={29}/>star<span>.</span></a><small className={s.eyebrow}>A LITTLE CLARITY. A LOT OF CARE.</small><nav aria-label="Care navigation">{views.map(item => <button key={item.id} aria-current={view === item.id ? 'page' : undefined} onClick={() => setView(item.id)}><item.icon size={19}/><span>{item.label}</span>{item.id === 'care' && attention.length > 0 && <b>{attention.length}</b>}</button>)}</nav><div className={s.sidebarNote}><ShieldCheck size={23}/><strong>Your people. Their permission.</strong><p>Records and care actions follow the household access granted by your care service.</p></div><div className={s.synthetic}>Synthetic household demo</div></aside>
     <div className={s.main}>
       <header className={s.topbar}><span><Star size={21}/><strong>star.</strong><span>Care, connected.</span></span><span className={s.connection}><i className={currentError || bootError ? s.offline : ''}/>{currentError || bootError ? 'Connection needs attention' : data ? 'Care service connected' : 'Connecting care service'}</span><a href={mobile ? '/' : '/mobile'}>{mobile ? 'Web view' : 'Mobile view'}<ArrowUpRight size={14}/></a></header>
@@ -222,7 +226,10 @@ function ConnectedWorkspace({ mobile }: { mobile: boolean }) {
               <div className={s.columns}><Panel title="A little attention goes a long way" count={attention.length}>{data ? attention.length ? attention.slice(0, 2).map(task => <div key={task.id} className={s.item}><span className={`${s.tag} ${s.warm}`}>Your review matters</span><h3>{task.title}</h3><p>A care action based on {nameFirst(selected.display_name)}’s recorded plan is ready to review.</p><button className={s.link} onClick={() => setView('care')}>Review care plan <ChevronRight size={15}/></button></div>) : <Empty>No care actions need approval right now. New reviews appear here automatically.</Empty> : <Empty>Loading care actions…</Empty>}</Panel><Panel title="What’s new in their care">{data?.timeline.length ? data.timeline.filter(item => item.entry_type !== 'memory').slice(0, 4).map(item => <div className={s.timeline} key={`${item.entry_type}-${item.id}`}><span/><div><small>{stamp(item.at)}</small><h3>{item.source_name || pretty(item.event_type || 'Care update')}</h3><p>{item.payload?.text || item.content || (item.actor ? `Recorded by ${item.actor}` : 'A care event was recorded.')}</p></div></div>) : <Empty>No recent updates to show.</Empty>}</Panel></div>
             </>}
             {view === 'records' && <><div className={s.pageTitle}><div><small className={s.eyebrow}>THEIR HISTORY. ONE CLEARER PICTURE.</small><h1>{nameFirst(selected.display_name)}’s health records</h1><p>Original records, reported observations and wearable readings, with their sources intact.</p></div><button className={s.secondary} disabled={!ready} onClick={() => setRefresh(n => n + 1)}><RefreshCw size={15}/>Refresh</button></div><div className={s.filters} aria-label="Record type">{['all', 'ehr', 'wearable', 'patient', 'environment', 'mock_provider'].map(filter => <button key={filter} aria-pressed={recordFilter === filter} onClick={() => setRecordFilter(filter)}>{({ all: 'All records', ehr: 'Clinical', wearable: 'Wearables', patient: 'Reported', environment: 'Environment', mock_provider: 'Provider updates' }[filter])}</button>)}</div><Panel title="Source records" count={filteredSources.length}>{data ? filteredSources.length ? filteredSources.map(source => <article className={s.item} key={source.id}><div className={s.row}><span className={s.tag}>{pretty(source.source_type)}</span><small>{stamp(source.occurred_at)}</small></div><h3>{source.source_name}</h3><p>{source.payload.text}</p>{source.payload.care_plan_items?.map((plan, index) => <p className={s.plan} key={index}>{plan.instruction} · Due {plan.due_date}</p>)}{sourceButton(source.id, 'Read original record')}</article>) : <Empty>No records of this type are available for this profile.</Empty> : <Empty>Loading source records…</Empty>}</Panel></>}
-            {view === 'chat' && <><div className={s.pageTitle}><div><small className={s.eyebrow}>A THOUGHTFUL PLACE TO ASK</small><h1>A little clarity for {nameFirst(selected.display_name)}.</h1><p>Answers use this profile’s records and permissions. Your conversations and memories stay with the care service.</p></div></div>{chatContext?.key === key && <article className={s.appointmentContext}><div><small>FROM GRACE’S SIMULATED NOTIFICATION</small><h3>Let’s find a new time</h3><p>{chatContext.value.payload.text}</p>{sourceButton(chatContext.value.id, 'Open appointment source')}</div><button type="button" aria-label="Dismiss appointment context" className={s.source} onClick={() => setChatContext(null)}><X size={17}/></button></article>}<div className={s.chatLayout}><section className={s.chat}><div className={s.chatHead}><span className={s.chatOrb}><Sparkles size={19}/></span><div><strong>Star care companion</strong><small>Talking about {selected.display_name}</small></div><span className={s.tag}>{(data?.system.llm_mode || health?.llm_mode) === 'mock' ? 'Scripted AI demo' : 'Configured AI service'}</span></div><div ref={messageList} className={s.messages} aria-live="polite">{!data ? <Empty>Loading the saved conversation…</Empty> : !data.messages.length ? <div className={s.chatWelcome}><Sparkles size={35}/><h2>What’s on your mind?</h2><p>Ask about a record, share a routine, or get help with a follow-up.</p><button disabled={!ready} onClick={() => setDraft(profile === 'raj' ? 'Dad prefers morning appointments.' : 'What do you know about this care plan?')}>Try a conversation starter</button></div> : data.messages.map(message => <article key={message.id} className={`${s.message} ${message.role === 'user' ? s.fromUser : ''}`}><small>{message.role === 'user' ? names[savedMessageActor(message, profile, data.sources, identities) || ''] || 'Saved household message' : 'Star care companion'} · {stamp(message.created_at)}{['proactive', 'status'].includes(message.processing_status) && ` · ${pretty(message.processing_status)}`}</small><p>{message.content}</p><div className={s.actions}>{message.result?.evidence_ids?.map(id => <span key={id}>{sourceButton(id)}</span>)}{canRetrySavedMessage(message, actor, profile, data.sources, identities) && <button className={s.source} disabled={!ready} onClick={() => void send(message.content, message.client_id)}>Retry processing saved message</button>}</div></article>)}</div><form className={s.composer} onSubmit={event => { event.preventDefault(); void send(); }}><label className={s.srOnly} htmlFor="care-message">Message the care companion</label><textarea id="care-message" maxLength={4000} value={draft} rows={2} disabled={!data || Boolean(working) || Boolean(currentError)} onChange={event => setDraft(event.target.value)} placeholder={`Ask about ${nameFirst(selected.display_name)}’s care…`}/><button className={s.primary} type="submit" disabled={!ready || !draft.trim()} aria-label="Send message"><Send size={18}/></button></form><small className={s.disclaimer}>A source-backed companion, not a clinician. Fictional data and simulated care actions.</small></section><div className={s.stack}><Panel title="Next steps with Star" count={data?.tasks.length}>{data?.tasks.length ? data.tasks.map(taskCard) : <Empty>Care actions from the care service will appear here after a review.</Empty>}<p className={s.disclaimer}>{health?.voice_enabled ? 'ElevenLabs office calls are enabled. Each call needs your explicit approval.' : 'Voice calls are not configured on this service. Simulated appointment requests remain available.'}</p></Panel><Panel title="What Star remembers" count={data?.memory.length}>{data?.memory.length ? data.memory.map(memory => <article className={s.item} key={memory.id}><span className={s.tag}>{pretty(memory.category)}</span><p>{memory.content}</p><small>{pretty(memory.source_type)} · {stamp(memory.observed_at)}</small><div>{sourceButton(memory.source_id)}</div></article>) : <Empty>Source-linked memories from this profile will appear here.</Empty>}</Panel></div></div></>}
+            {view === 'chat' && <>
+              {chatContext?.key === key && <article className={s.appointmentContext}><div><small>FROM GRACE’S SIMULATED NOTIFICATION</small><h3>Let’s find a new time</h3><p>{chatContext.value.payload.text}</p>{sourceButton(chatContext.value.id, 'Open appointment source')}</div><button type="button" aria-label="Dismiss appointment context" className={s.source} onClick={() => setChatContext(null)}><X size={17}/></button></article>}
+              <div className={s.chatNativeSlot}><JacobChat key={key} actor={actor} profile={profile} name={selected.display_name} identities={identities} data={data} draft={draft} ready={ready} disabled={!ready} onDraft={setDraft} onSend={(text, id) => void send(text, id)} sourceButton={sourceButton} taskCard={taskCard}/></div>
+            </>}
             {view === 'care' && <><div className={s.pageTitle}><div><small className={s.eyebrow}>THOUGHTFUL FOLLOW-THROUGHS</small><h1>The next step, together.</h1><p>Evidence-linked suggestions for {nameFirst(selected.display_name)}. Nothing is submitted without an authorized person’s approval.</p></div><button className={s.secondary} disabled={!ready} onClick={() => void act('Reviewing care records', async () => { const result = await api.review(profile); return `${pretty(result.status)} · ${result.summary}`; })}><RefreshCw size={15}/>Run review</button></div><div className={s.columns}><Panel title="Care actions" count={data?.tasks.length}>{data ? data.tasks.length ? data.tasks.map(taskCard) : <Empty>No actions have been proposed. Share a relevant observation in chat, then let the care service review it.</Empty> : <Empty>Loading care actions…</Empty>}</Panel><div className={s.stack}><Panel title="Why this was suggested" count={data?.insights.length}>{data?.insights.length ? data.insights.map(insight => <article className={s.item} key={insight.id}><span className={s.tag}>{insight.task_state === 'PROPOSED' && insight.evidence_current ? 'Agent inference' : 'Historical review'}</span><h3>{insight.task_state === 'PROPOSED' && insight.evidence_current ? insight.title : humanState(insight.task_state)}</h3><p>{insight.summary}</p><p className={s.muted}>{insight.uncertainty}</p>{insight.evidence.map(evidence => <div key={evidence.id}>{sourceButton(evidence.id, evidence.source_name)}<small> · {pretty(evidence.role)}</small></div>)}</article>) : <Empty>Review evidence appears here when an insight is available.</Empty>}</Panel><Panel title="Review activity">{data?.runs.length ? data.runs.slice(0, 6).map(run => <details className={s.item} key={run.id}><summary>{pretty(run.trigger_type)} · {pretty(run.status)}</summary><p>{run.summary}</p><small>{stamp(run.context_time)} · {run.model_mode}</small></details>) : <Empty>No reviews recorded yet.</Empty>}</Panel></div></div></>}
             {view === 'access' && <><div className={s.pageTitle}><div><small className={s.eyebrow}>CARE WITH CLEAR BOUNDARIES</small><h1>Their health. Their permission.</h1><p>{household.acting_user.role_description}</p></div></div><Panel title="Household access">{household.profiles.map(member => <article className={s.accessRow} key={member.id}><span className={s.avatar}>{initials(member.display_name)}</span><div><h3>{member.display_name}</h3><p>{pretty(member.role)} · {member.relationship ? pretty(member.relationship) : 'No access granted'}</p></div><span className={s.tag}>{member.permissions.includes('act') ? 'View & act' : member.access === 'allowed' ? 'View only' : 'Restricted'}</span></article>)}</Panel><p className={s.disclaimer}>These are synthetic, preconfigured household permissions—not production sign-in or real patient consent. Access cannot be granted by changing this screen.</p></>}
           </>}

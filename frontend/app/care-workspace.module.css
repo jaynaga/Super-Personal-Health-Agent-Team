@@ -39,6 +39,20 @@
 .phone .sidebar{display:none}.phone .main{margin-left:0;max-width:880px;margin:auto;padding-bottom:90px}.phone .topbar{padding-inline:25px}.phone .content{padding-inline:25px}.phone .columns,.phone .chatLayout{grid-template-columns:1fr}.phone .heroArt{display:none}.phone .bottomNav{position:fixed;bottom:0;inset-inline:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:#fdfefb;border-top:1px solid var(--line);padding:10px 8px max(12px,env(safe-area-inset-bottom));max-width:880px;margin:auto}.phone .bottomNav button{border:0;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;min-height:42px}.phone .bottomNav button[aria-current=page]{color:var(--forest);font-weight:600}
 @media(prefers-reduced-motion:reduce){.workspace *{animation:none!important;transition:none!important}}
 
+/* Isolate Jacob's original responsive rail/thread/dock and dialogs from Star CSS. */
+.chatPage .main{height:100dvh;min-height:0;display:flex;flex-direction:column}
+.chatPage .topbar{flex-shrink:0}
+.chatPage .content{flex:1;min-height:0;display:flex;flex-direction:column;padding-bottom:0;background:#f9f8f2}
+.chatPage .content>div:not(.chatNativeSlot),.chatPage .appointmentContext{flex-shrink:0}
+.chatPage .context{margin-bottom:0;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding-inline:0}
+.chatPage .chatNativeSlot{flex:1;min-height:0;min-width:0;display:flex}
+.chatPage .footer,.chatPage .demoControls{display:none}
+.nativeUpdate{padding:0;border:0;font-size:16px;line-height:1.55}
+.nativeUpdate h3{font:500 25px/1.2 Georgia,serif;margin:8px 0 12px}
+.nativeUpdate p{margin:8px 0!important;font-size:inherit}
+.nativeUpdate .row{font-size:12px}.nativeUpdate .source{font-size:14px}
+.nativeUpdate .actions{margin-top:12px}.nativeUpdate .actions>button{font-size:13px;border:1px solid var(--line);border-radius:5px}
+
 /* The clinical + everyday picture: real source IDs, never a decorative data chart. */
 .appointmentNotice{display:flex;align-items:center;gap:17px;width:100%;padding:20px 23px;margin:0 0 22px;border:1px solid #e2d1bb;background:#faf1e5;border-radius:11px;color:#624d35;text-align:left}.appointmentNotice>span{padding:12px;background:#f1e3cf;border-radius:11px;display:flex;flex-shrink:0}.appointmentNotice>div{flex:1}.appointmentNotice small{font-size:9px;letter-spacing:.5px;color:#8b6f4e}.appointmentNotice h3{font-size:16px;margin:5px 0}.appointmentNotice p{font-size:12px;color:#7e6c54;margin:4px 0 8px}.appointmentNotice strong{display:flex;align-items:center;gap:6px;font-size:11px}.appointmentContext{padding:20px 23px;background:#faf1e5;border:1px solid #e2d1bb;border-radius:10px;display:flex;gap:15px;align-items:flex-start;margin-bottom:23px}.appointmentContext>div{flex:1}.appointmentContext small{font-size:10px;color:#8b6f4e}.appointmentContext p{font-size:12px;color:#79644b;margin:10px 0}.appointmentContext h3{margin:7px 0}.appointmentNotice:hover{background:#f5e8d6}
 .wearables{margin:0 0 32px;background:var(--paper);border:1px solid var(--line);border-radius:15px;overflow:hidden;min-width:0}

@@ -218,6 +218,12 @@ def prepare_request(db, pid, tid, actor, slot_id=None):
     return shared
 
 
+class AppointmentSlotUnavailable(HTTPException):
+    def __init__(self, slot_id):
+        super().__init__(409, "That appointment time is no longer available. Choose another option and review again.")
+        self.slot_id = slot_id
+
+
 def submit_request(db, pid, tid, actor, dial=None):
     """Called only from an approval. Rechecks availability so a changed slot requires a new review.
     `dial` places the approved request by phone; it runs after every check and before any write."""
@@ -232,8 +238,7 @@ def submit_request(db, pid, tid, actor, dial=None):
     if request["shared"].get("constraints") and not request["starts_at"]:
         slot = {"status": "open"}  # No single time is held: the office picks one inside the authorized constraints.
     if slot["status"] != "open":
-        db.execute("UPDATE requests SET status='stale' WHERE task_id=?", (tid,))
-        raise HTTPException(409, "That appointment time is no longer available. Choose another option and review again.")
+        raise AppointmentSlotUnavailable(request["slot_id"])
     call = dial(request) if dial else None
     db.execute("UPDATE slots SET status='held' WHERE id=?", (request["slot_id"],))
     db.execute("UPDATE requests SET status='submitted',updated_at=? WHERE task_id=?", (now(db), tid))

@@ -126,7 +126,7 @@ test('an untaken amount remains hypothetical rather than a reported overdose', (
 });
 
 test('overdose intake context preserves temporal cutoffs and decimal amounts', () => {
- for (const statement of ['Dad has never taken this much metformin before, yet he feels fine.', "Dad hasn't taken this much metformin until now.", 'Dad has not taken this much metformin until just now.', "Dad hasn't taken this much metformin (2.5 grams) before."]) {
+ for (const statement of ['Dad has never taken this much metformin before, yet he feels fine.', "Dad hasn't taken this much metformin until now.", 'Dad has not taken this much metformin until just now.', "Dad hasn't taken this much metformin (2.5 grams) before.", "Dad hasn't taken this much metformin (2.5 grams) before.No symptoms yet."]) {
   const { answer } = askRaj(`${statement} Could this cause an overdose?`);
   assert.equal(answer.emergency, true, statement);
   assert.equal(answer.citations, undefined, statement);

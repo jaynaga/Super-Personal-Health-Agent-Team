@@ -32,7 +32,7 @@ function mentionsOverdose(text: string) {
   const after = text.slice(mention.index + mention[0].length);
   const denial = before.match(/\b(?:(?:has|have|had|was|were|is|are|did)(?:n'?t| not)|not|never)(?: (?:yet|ever|actually|already|even|been))* $/)?.[0];
   // Sentence boundaries must not split a decimal amount such as "2.5 grams".
-  const remainder = after.split(/\.(?=\s|$)|[!?;]+|\b(?:and|but|however)\b/)[0];
+  const remainder = after.split(/(?<!\d)\.|\.(?!\d)|[!?;]+|\b(?:and|but|however)\b/)[0];
   const previousAmount = /\bbefore\b|\buntil (?:just )?(?:now|today|yesterday|this (?:morning|afternoon|evening))\b/.test(remainder);
   // A trailing "yet" denies exposure; contrastive "yet he feels fine" does not.
   const notTakenYet = /\byet\s*$/.test(remainder);

@@ -16,7 +16,10 @@ docker run --name star-care-api --mount source=star-care-data,target=/data \
   -p 127.0.0.1:8000:8000 star-care-backend
 ```
 
-The container starts `app.main:app` with one process. Its working directory is
+The container runs Jacob's `app.main:app` behind the deployment-only
+`scripts.hosted:app` ingress, which returns 404 for `/v1/events` (including
+trailing-slash/encoded-slash spellings). The original loopback app remains
+available unchanged for local ingestion. The container uses one process and its working directory is
 `/data`, so the unchanged `.runtime/` database and voice ledger live on that
 volume. Reuse the same volume after restarting or replacing the container;
 do not run multiple replicas/workers against it. `PORT` defaults to `8000`.
@@ -66,10 +69,10 @@ voice HTTP stub. The current standalone mockup is not an API backend.
 
 Keep publicly reachable demos voice-disabled until Jacob reviews real
 authentication. `X-Acting-User` enforces synthetic household permissions but is
-not a real sign-in. His existing `/v1/events` ingestion endpoint has no
-authentication: deny it at a hosted network ingress (Star's frontend proxy
-already excludes it), or keep the backend on loopback behind a controlled
-gateway. The image itself does not add an authentication gateway.
+not a real sign-in. His original `/v1/events` ingestion endpoint has no
+authentication, so both the container ingress and Star's frontend proxy block
+it. Do not override the container command with the unwrapped `app.main:app`
+on a publicly reachable port. This narrow ingress rule is not an authentication gateway.
 With an operator-controlled backend, Jacob's existing
 voice configuration and explicit approval step are unchanged: a prepared draft
 or opened notification never dials. Never enable live calling with test

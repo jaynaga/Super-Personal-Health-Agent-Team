@@ -6,7 +6,10 @@ export function savedMessageActor(message: Message, profile: string, sources: So
   if (message.result?.acting_user) return message.result.acting_user;
   const source = sources.find(source => source.id === message.source_id);
   if (source?.source_name === 'Patient conversation') return profile;
-  return identities.find(identity => source?.source_name === `Caregiver conversation (${identity.display_name})`)?.id;
+  // Renaming the caregiver must not orphan failed turns saved under her old label.
+  // Bind only the known legacy name to its stable ID, never to the current viewer.
+  return identities.find(identity => source?.source_name === `Caregiver conversation (${identity.display_name})`
+    || (identity.id === 'emily' && source?.source_name === 'Caregiver conversation (Emily Sebasten)'))?.id;
 }
 
 export function canRetrySavedMessage(message: Message | undefined, actor: string, profile: string, sources: Source[], identities: Identity[]) {

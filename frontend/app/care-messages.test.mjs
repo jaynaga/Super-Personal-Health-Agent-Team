@@ -24,6 +24,15 @@ test('missing provenance never attributes a saved message to its current viewer'
   assert.equal(canRetrySavedMessage(undefined, 'maya', 'raj', [], people), false);
 });
 
+test('Maya retains ownership of failed turns stored before her display-name change', () => {
+  const renamed = [{ id: 'emily', display_name: 'Maya Sebastian' }, { id: 'grace', display_name: 'Grace Sebasten' }];
+  const legacy = [{ id: 's1', source_name: 'Caregiver conversation (Emily Sebasten)' }];
+  assert.equal(savedMessageActor(failed, 'grace', legacy, renamed), 'emily');
+  assert.equal(canRetrySavedMessage(failed, 'emily', 'grace', legacy, renamed), true);
+  assert.equal(canRetrySavedMessage(failed, 'grace', 'grace', legacy, renamed), false);
+  assert.equal(savedMessageActor(failed, 'grace', legacy, people), undefined);
+});
+
 test('processed and assistant messages are not offered for replay', () => {
   const processed = { ...failed, processing_status: 'processed', result: { acting_user: 'maya' } };
   assert.equal(savedMessageActor(processed, 'raj', [], people), 'maya');

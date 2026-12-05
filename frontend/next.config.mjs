@@ -5,7 +5,7 @@ const carePaths = [
   '/health', '/v1/identities', '/v1/household',
   ...['chat', 'messages', 'sources', 'sources/:source', 'memory', 'insights', 'tasks',
     'timeline', 'agent/review', 'agent/runs',
-    ...['coordinate', 'request', 'approve', 'dismiss', 'visit-summary'].map(action => `tasks/:task/${action}`),
+    ...['coordinate', 'request', 'approve', 'dismiss', 'visit-summary', 'voice', 'voice/approve', 'voice/decline'].map(action => `tasks/:task/${action}`),
   ].map(path => `/v1/profiles/:profile/${path}`),
   ...['state', 'reset', 'advance', 'sync', 'confirm'].map(action => `/v1/demo/${action}`),
 ];

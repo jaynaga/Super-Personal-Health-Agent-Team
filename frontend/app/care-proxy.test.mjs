@@ -15,7 +15,8 @@ test('proxy never exposes clinical ingestion or arbitrary backend routes', () =>
 test('proxy retains the workspace read and revision-gated action contract', () => {
   for (const path of ['/health', '/v1/identities', '/v1/household', '/v1/profiles/raj/sources',
     '/v1/profiles/raj/sources/e1', '/v1/profiles/raj/chat', '/v1/profiles/raj/tasks/t1/approve',
-    '/v1/profiles/raj/tasks/t1/visit-summary', '/v1/profiles/raj/agent/runs', '/v1/demo/confirm']) {
+    '/v1/profiles/raj/tasks/t1/visit-summary', '/v1/profiles/raj/agent/runs', '/v1/demo/confirm',
+    '/v1/profiles/grace/tasks/t1/voice', '/v1/profiles/grace/tasks/t1/voice/approve', '/v1/profiles/grace/tasks/t1/voice/decline']) {
     const [route] = matches(`/care-api${path}`);
     assert.ok(route, path);
     assert.ok(route.destination.startsWith('http://127.0.0.1:8000/'));

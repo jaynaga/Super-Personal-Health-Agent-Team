@@ -128,13 +128,43 @@ def seed(db, variant="main", demo=True, only=None, calendar="fixed"):
         fixture("grace", "rec_r_pcp", "ehr", "Riverside Primary Care", "clinical_fact", "2026-02-20T10:00:00-05:00",
                 "Primary care provider: Dr. Elena Rivera, Riverside Primary Care. Established diagnosis: Alzheimer's disease. "
                 "Lives at home with family-supported care."),
+        fixture("grace", "rec_g_missed", "ehr", "Riverside Primary Care (simulated attendance)", "clinical_encounter",
+                "2026-04-13T10:00:00-04:00",
+                "Simulated attendance update: Grace did not attend the follow-up appointment on April 13 at 10 AM with "
+                "Dr. Elena Rivera at Riverside Primary Care. Contact the office to confirm and discuss a new time. "
+                "This missed appointment is fictional; no real clinic notification was received."),
         fixture("grace", "rec_r_visit", "ehr", "Riverside Primary Care", "care_plan", "2026-04-03T10:30:00-04:00",
                 "Outpatient visit with Dr. Elena Rivera. Alzheimer's disease, living at home with support from her daughter. "
                 "Plan: family to monitor changes in memory and daily functioning. Contact the clinic to arrange a follow-up "
                 "visit if caregiver-reported difficulties increase.",
-                care_plan_items=[dict(external_item_id="memory-followup-1", action_type="arrange_followup",
+               care_plan_items=[dict(external_item_id="memory-followup-1", action_type="arrange_followup",
                                       instruction=GRACE_PLAN, due_date="2026-04-21", trigger_conditions=GRACE_TRIGGERS)]),
     ]
+    # Fictional care-support watch, not a treatment or a live monitoring integration.
+    # Preserve individual measurements as original sources using the existing wearable adapter.
+    for day, sleep, steps, heart in [
+        (7, 7.2, 3400, 66), (8, 6.9, 3100, 67), (9, 6.4, 2800, 68),
+        (10, 6.1, 2400, 69), (11, 5.8, 2600, 68), (12, 6.2, 3200, 67), (13, 6.5, 3600, 66),
+    ]:
+        for metric, value, unit, hour, description in [
+            ("sleep_duration", sleep, "h", "07:00", f"Sleep duration {sleep} hours"),
+            ("step_count", steps, "steps", "20:00", f"Daily step count {steps}"),
+            ("resting_heart_rate", heart, "bpm", "08:00", f"Resting heart rate {heart} bpm"),
+        ]:
+            events.append(fixture("grace", f"wear_g_{metric}_{day}", "wearable", "Care companion watch (simulated)",
+                "wearable_observation", f"2026-04-{day:02d}T{hour}:00-04:00",
+                f"{description} on April {day}. Synthetic watch reading for caregiver context; not a measure of Alzheimer's progression.",
+                device_id="companion-grace", observation_type=metric, value=value, unit=unit))
+    for sid, metric, when, text in [
+        ("wear_g_boundary", "safe_zone_exit", "2026-04-12T17:15:00-04:00",
+         "Simulated safe-zone boundary alert during a walk. This is an unverified device signal, not a confirmed wandering event. "
+         "Caregiver check-in needed in this example; no actual location is collected or notification sent."),
+        ("wear_g_fall", "fall_event", "2026-04-13T14:20:00-04:00",
+         "Simulated fall-like movement alert. A fall has not been confirmed; caregiver verification is needed in this example. "
+         "No emergency services were contacted and no real monitoring is active."),
+    ]:
+        events.append(fixture("grace", sid, "wearable", "Care companion watch (simulated)", "wearable_observation", when,
+                              text, device_id="companion-grace", observation_type=metric, value=1, unit="event"))
     if variant != "no_care_plan":
         events.append(fixture("sarah", "rec_a_discharge", "ehr", "Hospital B / Emergency", "care_plan",
                       "2026-04-08T14:00:00-04:00", "Treated for asthma exacerbation. Arrange follow-up within 7 calendar days. Contact the care team if nighttime symptoms return.",

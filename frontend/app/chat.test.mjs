@@ -103,7 +103,7 @@ test('hypothetical dose-risk questions retain records without hiding actual over
   assert.match(answer.text, /500 mg.*1,000 mg/, text);
   assert.equal(answer.citations.length, 2, text);
  }
- for (const text of ['He overdosed', 'He may be overdosing', 'He took an overdose of metformin', 'Could this metformin dose cause an overdose? He is unresponsive.', 'He took extra metformin which could cause an overdose']) {
+ for (const text of ['He overdosed', 'He may be overdosing', 'He took an overdose of metformin', 'Could this metformin dose cause an overdose? He is unresponsive.', 'He took extra metformin which could cause an overdose', 'Dad took an extra metformin dose. Could this cause an overdose?', 'Could this cause an overdose? He swallowed extra metformin.']) {
   assert.equal(askRaj(text).answer.emergency, true, text);
  }
 });

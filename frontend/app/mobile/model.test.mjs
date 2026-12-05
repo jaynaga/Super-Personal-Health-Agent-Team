@@ -26,6 +26,7 @@ test('mobile keeps dose-risk questions source backed while alerting on reported 
   assert.match(answer.text, /500 mg.*1,000 mg/);
   assert.deepEqual(answer.sources, [0, 2]);
   assert.equal(answerQuestion('He may be overdosing on metformin.', raj).emergency, true);
+  assert.equal(answerQuestion('Dad took an extra metformin dose. Could this cause an overdose?', raj).emergency, true);
 });
 
 test('mobile findings adapt resource references to the correct source facilities', () => {

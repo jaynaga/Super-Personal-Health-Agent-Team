@@ -26,9 +26,11 @@ function mentionsAcuteStroke(text: string) {
 }
 
 function mentionsOverdose(text: string) {
+ // A risk question is no longer hypothetical after an intake reported anywhere in the message.
+ const reportedIntake = /\b(?:took|taken|swallowed|ingested)\b/.test(text);
  return text.split(/[.!?;]+|\b(?:and|but|however|yet)\b/).some(clause => {
   if (!/\boverdos(?:e[ds]?|ing)\b/.test(clause)) return false;
-  if (/\boverdos(?:ed|ing)\b|\b(?:took|taken|swallowed|ingested)\b/.test(clause)) return true;
+  if (reportedIntake || /\boverdos(?:ed|ing)\b/.test(clause)) return true;
   return !/\b(?:could|can|would|might|may)\b.{0,100}\b(?:cause|lead to|result in)\b.{0,20}\boverdose\b/.test(clause);
  });
 }

@@ -34,6 +34,9 @@ test('mobile keeps dose-risk questions source backed while alerting on reported 
   const untakenAmount = answerQuestion("Dad hasn't taken this much metformin yet. Could the higher dose cause an overdose?", raj);
   assert.notEqual(untakenAmount.emergency, true);
   assert.deepEqual(untakenAmount.sources, [0, 2]);
+  for (const statement of ['Dad has never taken this much metformin before, yet he feels fine.', "Dad hasn't taken this much metformin until now.", "Dad hasn't taken this much metformin (2.5 grams) before."]) {
+    assert.equal(answerQuestion(`${statement} Could this cause an overdose?`, raj).emergency, true, statement);
+  }
 });
 
 test('mobile findings adapt resource references to the correct source facilities', () => {

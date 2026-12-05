@@ -117,11 +117,19 @@ test('comparisons with previous intake do not deny a possible current overdose',
 });
 
 test('an untaken amount remains hypothetical rather than a reported overdose', () => {
- for (const statement of ["Dad hasn't taken this much metformin yet.", 'Dad has not taken that many metformin tablets.', 'Dad has not yet taken this much metformin.', 'Dad has never taken this much metformin yet.']) {
+ for (const statement of ["Dad hasn't taken this much metformin yet.", 'Dad has not taken that many metformin tablets.', 'Dad has not yet taken this much metformin.', 'Dad has never taken this much metformin yet.', "Dad hasn't taken this much metformin (2.5 grams) yet."]) {
   const { answer } = askRaj(`${statement} Could the higher dose cause an overdose?`);
   assert.notEqual(answer.emergency, true, statement);
   assert.match(answer.text, /500 mg.*1,000 mg/, statement);
   assert.equal(answer.citations.length, 2, statement);
+ }
+});
+
+test('overdose intake context preserves temporal cutoffs and decimal amounts', () => {
+ for (const statement of ['Dad has never taken this much metformin before, yet he feels fine.', "Dad hasn't taken this much metformin until now.", 'Dad has not taken this much metformin until just now.', "Dad hasn't taken this much metformin (2.5 grams) before."]) {
+  const { answer } = askRaj(`${statement} Could this cause an overdose?`);
+  assert.equal(answer.emergency, true, statement);
+  assert.equal(answer.citations, undefined, statement);
  }
 });
 

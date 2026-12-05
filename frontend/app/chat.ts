@@ -31,10 +31,13 @@ function mentionsOverdose(text: string) {
   const before = text.slice(0, mention.index);
   const after = text.slice(mention.index + mention[0].length);
   const denial = before.match(/\b(?:(?:has|have|had|was|were|is|are|did)(?:n'?t| not)|not|never)(?: (?:yet|ever|actually|already|even|been))* $/)?.[0];
-  const remainder = after.split(/[.!?;]+|\b(?:and|but|however)\b/)[0];
-  // A comparison with previous amounts leaves exposure open, unlike "hasn't taken this much yet".
+  // Sentence boundaries must not split a decimal amount such as "2.5 grams".
+  const remainder = after.split(/\.(?=\s|$)|[!?;]+|\b(?:and|but|however)\b/)[0];
+  const previousAmount = /\bbefore\b|\buntil (?:just )?(?:now|today|yesterday|this (?:morning|afternoon|evening))\b/.test(remainder);
+  // A trailing "yet" denies exposure; contrastive "yet he feels fine" does not.
+  const notTakenYet = /\byet\s*$/.test(remainder);
   const comparesPastAmount = /^ (?:this|that|so|as) (?:much|many)\b/.test(after) &&
-   (/\bnever\b/.test(denial || '') || /\bbefore\b/.test(remainder)) && !/\byet\b/.test(remainder);
+   (/\bnever\b/.test(denial || '') || previousAmount) && !notTakenYet;
   return !denial || comparesPastAmount;
  });
  return text.split(/[.!?;]+|\b(?:and|but|however|yet)\b/).some(clause => {

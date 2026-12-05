@@ -18,6 +18,8 @@ The first launch seeds two fictional households in an ignored SQLite file.
 The default mode runs offline with a prominently labeled scripted model.
 Use one server process and the same working directory across restarts.
 
+The Strong web app in `frontend/` uses this server as its care agent; see [frontend/README.md](frontend/README.md).
+
 ## Three-minute demo
 
 Primary demo: act as Maya, select Raj and follow [DEMO.md](DEMO.md). Asthma fallback: act as and select Sarah, choose **Use demo message**, then **Send**.

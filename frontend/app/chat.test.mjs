@@ -97,13 +97,13 @@ test('current stroke reports take precedence over comparisons to a previous stro
 });
 
 test('hypothetical dose-risk questions retain records without hiding actual overdoses', () => {
- for (const text of ['Could the higher metformin dose cause an overdose?', 'Can this metformin dosage lead to an overdose?', 'Would metformin result in an overdose?']) {
+ for (const text of ['Could the higher metformin dose cause an overdose?', 'Can this metformin dosage lead to an overdose?', 'Would metformin result in an overdose?', "Dad hasn't taken metformin. Could the higher dose cause an overdose?", 'Dad has not yet taken metformin. Could the higher dose cause an overdose?', 'Dad has never taken metformin. Could the higher dose cause an overdose?', "Dad hasn't swallowed metformin. Could the higher dose cause an overdose?", 'Metformin has not been taken. Could the higher dose cause an overdose?']) {
   const { answer } = askRaj(text);
   assert.notEqual(answer.emergency, true, text);
   assert.match(answer.text, /500 mg.*1,000 mg/, text);
   assert.equal(answer.citations.length, 2, text);
  }
- for (const text of ['He overdosed', 'He may be overdosing', 'He took an overdose of metformin', 'Could this metformin dose cause an overdose? He is unresponsive.', 'He took extra metformin which could cause an overdose', 'Dad took an extra metformin dose. Could this cause an overdose?', 'Could this cause an overdose? He swallowed extra metformin.']) {
+ for (const text of ['He overdosed', 'He may be overdosing', 'He took an overdose of metformin', 'Could this metformin dose cause an overdose? He is unresponsive.', 'He took extra metformin which could cause an overdose', 'Dad took an extra metformin dose. Could this cause an overdose?', 'Could this cause an overdose? He swallowed extra metformin.', "Dad hasn't taken metformin, but he took extra ibuprofen. Could this cause an overdose?"]) {
   assert.equal(askRaj(text).answer.emergency, true, text);
  }
 });

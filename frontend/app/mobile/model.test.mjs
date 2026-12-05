@@ -27,6 +27,9 @@ test('mobile keeps dose-risk questions source backed while alerting on reported 
   assert.deepEqual(answer.sources, [0, 2]);
   assert.equal(answerQuestion('He may be overdosing on metformin.', raj).emergency, true);
   assert.equal(answerQuestion('Dad took an extra metformin dose. Could this cause an overdose?', raj).emergency, true);
+  const denied = answerQuestion("Dad hasn't taken metformin. Could the higher dose cause an overdose?", raj);
+  assert.notEqual(denied.emergency, true);
+  assert.deepEqual(denied.sources, [0, 2]);
 });
 
 test('mobile findings adapt resource references to the correct source facilities', () => {

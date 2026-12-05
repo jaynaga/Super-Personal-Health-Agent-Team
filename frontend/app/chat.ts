@@ -27,7 +27,8 @@ function mentionsAcuteStroke(text: string) {
 
 function mentionsOverdose(text: string) {
  // A risk question is no longer hypothetical after an intake reported anywhere in the message.
- const reportedIntake = /\b(?:took|taken|swallowed|ingested)\b/.test(text);
+ const affirmativeIntake = text.replace(/\b(?:(?:has|have|had|was|were|is|are|did)(?:n'?t| not)|not|never)(?: (?:yet|ever|actually|already|even|been))* (?:took|taken|swallowed|ingested)\b/g, '');
+ const reportedIntake = /\b(?:took|taken|swallowed|ingested)\b/.test(affirmativeIntake);
  return text.split(/[.!?;]+|\b(?:and|but|however|yet)\b/).some(clause => {
   if (!/\boverdos(?:e[ds]?|ing)\b/.test(clause)) return false;
   if (reportedIntake || /\boverdos(?:ed|ing)\b/.test(clause)) return true;

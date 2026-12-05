@@ -380,7 +380,7 @@ export default function Home() {
 
     {view==='access'&&<><div className="consent-grid"><section className="aside-card consent-main">
      <div className="section-heading"><h2>{selected==='maya'?'You’re in charge.':`Access for ${person.name}`}</h2><ShieldCheck size={23}/></div>
-     <p>{selected==='maya'?'Your own record is always yours to view and manage.':owner?`See and manage the permission that lets you help ${person.name}.`:'Decide what Simone can access. You can revoke an active grant at any time.'}</p>
+     <p>{selected==='maya'?'Your own record is always yours to view and manage.':owner?`See and manage the permission that lets you help ${person.name}.`:partner?`You have limited access to ${person.name}’s appointments and care notes. Only ${person.name} or Simone can change it.`:'Decide what Simone can access. You can revoke an active grant at any time.'}</p>
      {selected!=='maya'&&<><div className="grant-people"><div><Avatar person={person} size="lg"/><strong>{displayName(person)}</strong><small>Record owner</small></div><span className="grant-connection"><ShieldCheck size={22}/><span/></span><div><Avatar person={people[0]} size="lg"/><strong>Simone Hodge</strong><small>Caregiver</small></div></div>
      <div className="grant-details"><div><span>Grant status</span><Badge tone={['full','limited'].includes(permission('maya',person,grant,today))?'green':'amber'}>{accessLabels[permission('maya',person,grant,today)]}</Badge></div>
      <div><span>Permission scope</span><strong>{grant?.scope??'Not set'}</strong></div><div><span>Expires</span><strong>{grant?new Date(grant.expiry+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):'Not set'}</strong></div>

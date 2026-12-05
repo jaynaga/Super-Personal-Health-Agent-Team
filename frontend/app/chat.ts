@@ -60,23 +60,23 @@ const recordTopics: Record<string, Topic[]> = {
  raj: [
   {
    match: /\b(?:interact\w*|blood thinner|apixaban|ibuprofen|nsaids?|anticoagulant)\b/,
-   text: 'There is a combination worth checking with Dad’s care team. His cardiology record lists apixaban (a blood thinner), while Oakwood’s medication list includes ibuprofen (an NSAID). Taking an NSAID with apixaban may increase bleeding risk.\n\nAsk his doctor or pharmacist to review these together before he takes ibuprofen. Do not stop or change prescribed medicines based on this chat.',
+   text: 'There is a combination worth checking with Mom’s care team. Her cardiology record lists apixaban (a blood thinner), while Oakwood’s medication list includes ibuprofen (an NSAID). Taking an NSAID with apixaban may increase bleeding risk.\n\nAsk her doctor or pharmacist to review these together before she takes ibuprofen. Do not stop or change prescribed medicines based on this chat.',
    citations: [cite(1, 0), cite(0, 2)],
   },
   {
    match: /\b(?:metformin|dos(?:e|es|age)|conflicts?|summary|summarize|overview)\b/,
-   text: 'Oakwood lists metformin 500 mg twice daily, while Riverside’s discharge lists 1,000 mg twice daily. Star keeps both values rather than selecting a dose. Please confirm the intended dose with his clinician.',
+   text: 'Oakwood lists metformin 500 mg twice daily, while Riverside’s discharge lists 1,000 mg twice daily. Star keeps both values rather than selecting a dose. Please confirm the intended dose with her clinician.',
    citations: [cite(0, 0), cite(2, 0)],
   },
   {
    match: /\b(?:penicillin|allerg\w+|conflicts?|summary|summarize|overview)\b/,
-   text: 'Oakwood reports a penicillin rash, while Riverside lists no known allergies. Please confirm the allergy information with his care team.',
+   text: 'Oakwood reports a penicillin rash, while Riverside lists no known allergies. Please confirm the allergy information with her care team.',
    citations: [cite(0, 4), cite(2, 3)],
   },
  ],
  leo: [
-  { match: /\b(?:vaccin\w*|immuniz\w*|flu|influenza|summary|summarize|overview)\b/, text: 'Leo’s synthetic pediatric record shows an influenza vaccine is due. Confirm the vaccine schedule with his pediatrician.', citations: [cite(0, 0)] },
-  { match: /\b(?:visit|appointment|pediatrician|summary|summarize|overview)\b/, text: 'Leo’s next well-child visit is December 12. Confirm appointment details with his pediatrician.', citations: [cite(0, 1)] },
+  { match: /\b(?:vaccin\w*|immuniz\w*|flu|influenza|summary|summarize|overview)\b/, text: 'Malik’s synthetic pediatric record shows an influenza vaccine is due. Confirm the vaccine schedule with his pediatrician.', citations: [cite(0, 0)] },
+  { match: /\b(?:visit|appointment|pediatrician|summary|summarize|overview)\b/, text: 'Malik’s next well-child visit is December 12. Confirm appointment details with his pediatrician.', citations: [cite(0, 1)] },
  ],
  maya: [
   { match: /\b(?:wellness|visit|appointment|summary|summarize|overview)\b/, text: 'Your synthetic primary care record includes an annual wellness visit. You can bring questions about follow-up care to your clinician.', citations: [cite(0, 1)] },
@@ -90,7 +90,7 @@ const noteTopics = [
  /\b(?:goals?|exercise|walks?|walking)\b/,
  /\b(?:medications?|meds|taking|stopped|started)\b/,
 ];
-const commonWords = new Set('about after before could dad does from have leo maya raj rajesh said should taking that their them there these they this what when which while will with would your'.split(' '));
+const commonWords = new Set('about after before could mom does from have leo maya raj rajesh said should taking that their them there these they this what when which while will with would your'.split(' '));
 const keywords = (text: string) => normalize(text).match(/\b[a-z]{4,}\b/g)?.filter(word => !commonWords.has(word)) || [];
 
 function findNotes(question: string, notes: string[]) {
@@ -104,13 +104,13 @@ function findNotes(question: string, notes: string[]) {
 }
 
 const relationshipNames: Record<string, string[]> = {
- father: ['father', 'dad', 'daddy', 'papa', 'parent'],
  mother: ['mother', 'mom', 'mum', 'mama', 'parent'],
  parent: ['parent'],
  son: ['son', 'child', 'kid'],
  daughter: ['daughter', 'child', 'kid'],
  child: ['child', 'kid'],
  partner: ['partner', 'spouse'],
+ husband: ['husband', 'partner', 'spouse'],
 };
 
 function profileMention(text: string, member: Person) {

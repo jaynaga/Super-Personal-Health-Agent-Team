@@ -1,9 +1,10 @@
-export type Person = { id: string; name: string; full: string; age: number; role: string; initials: string; color: string; dob: string; sources: number; last: string; status: string };
+export type Person = { id: string; name: string; full: string; age: number; role: string; initials: string; color: string; dob: string; born?: string; residence?: string; sources: number; last: string; status: string };
 export const people: Person[] = [
- { id:'maya', name:'Maya', full:'Maya Patel', age:45, role:'You', initials:'MP', color:'peach', dob:'March 12, 1981', sources:2, last:'Updated 2 hours ago', status:'All looking good' },
- { id:'raj', name:'Raj', full:'Rajesh Patel', age:78, role:'Father', initials:'RP', color:'sage', dob:'July 18, 1948', sources:3, last:'Updated 18 minutes ago', status:'2 items to review' },
- { id:'leo', name:'Leo', full:'Leo Patel', age:8, role:'Son', initials:'LP', color:'lavender', dob:'May 9, 2018', sources:2, last:'Updated yesterday', status:'1 vaccine due' },
+ { id:'maya', name:'Simone', full:'Simone Hodge', age:55, role:'You', initials:'SH', color:'peach', dob:'March 12, 1971', sources:2, last:'Updated 2 hours ago', status:'All looking good' },
+ { id:'raj', name:'Grace', full:'Grace Sebastien', age:100, role:'Mother', initials:'GS', color:'sage', dob:'November 2, 1926', born:'St. Thomas, USVI', residence:'Massac Nursing Home at Salterra at Dunedin', sources:3, last:'Updated 18 minutes ago', status:'2 items to review' },
+ { id:'leo', name:'Malik', full:'Malik Hodge', age:12, role:'Son', initials:'MH', color:'lavender', dob:'May 9, 2014', sources:2, last:'Updated yesterday', status:'1 vaccine due' },
 ];
+export const husband: Person = { id:'desmond', name:'Desmond', full:'Desmond Hodge', age:57, role:'Husband', initials:'DH', color:'sage', dob:'August 21, 1969', sources:0, last:'Shared access', status:'Limited access' };
 export const facilities = [
  { name:'Oakwood Family Practice', short:'Oakwood', network:'eHealth Exchange', kind:'Primary care', count:24, date:'Dec 5, 2026', doctor:'Dr. Sarah Chen', color:'sage' },
  { name:'Heart & Vascular Center', short:'Heart & Vascular', network:'Epic Nexus', kind:'Cardiology', count:18, date:'Dec 5, 2026', doctor:'Dr. James Wilson', color:'peach' },
@@ -15,7 +16,7 @@ type RecordSource = { patientId:ResourceId; patientName?:string; resources:Sourc
 
 export const recordSources: Record<string, RecordSource[]> = {
  raj:[
-  { patientId:'1-0', patientName:'Raj Patel', resources:[
+  { patientId:'1-0', patientName:'Grace Sebastien', resources:[
    { id:'1-1', type:'MedicationStatement', value:'Metformin 500 mg twice daily' },
    { id:'1-2', type:'MedicationStatement', value:'Lipitor 20 mg daily' },
    { id:'1-3', type:'MedicationStatement', value:'Ibuprofen 200 mg as needed' },
@@ -77,8 +78,8 @@ export const issues = [
  { id:'stale', title:'An older condition may no longer be active', type:'Review suggested', detail:'Acute bronchitis is still marked active in an Oakwood encounter from December 2023. It is flagged as possibly stale, not removed.', sources:['1-6'], label:'Stale condition', action:'Mark for clinician review' },
  { id:'code', title:'One diagnosis, two coding systems', type:'Duplicate found', detail:'Type 2 diabetes appears as ICD-10 E11.9 at Oakwood and SNOMED 44054006 at Riverside.', groupedDetail:'Shown as one condition with both source codes.', sources:['1-7','3-5'], label:'Code mapping', action:'Accept grouping' },
  { id:'stopped', title:'Lisinopril has conflicting medication status', type:'Review suggested', detail:'Riverside discharge says lisinopril was discontinued; Oakwood still lists it as active. Status remains uncertain. Do not change medications based on this mockup.', sources:['1-4','3-3'], label:'Discontinued medication', action:'Mark for clinician review' },
- { id:'name', title:'Raj and Rajesh matched to the same person', type:'Identity matched', detail:'The preferred name “Raj” and legal name “Rajesh Patel” have the same verified date of birth and address. Simulated match confidence: 99%.', sources:['1-0','2-0','3-0'], label:'Demographic match', action:'Confirm name match' },
- { id:'interaction', title:'Apixaban + ibuprofen need a closer look', type:'Medication safety', detail:'Heart & Vascular lists apixaban. Oakwood lists ibuprofen. This combination may increase bleeding risk. Ask Raj’s clinician or pharmacist to review both medicines.', sources:['2-1','1-3'], label:'Potential interaction', action:'Add to doctor discussion' },
+ { id:'name', title:'Grace and Grace matched to the same person', type:'Identity matched', detail:'The preferred name “Grace” and legal name “Grace Sebastien” have the same verified date of birth and address. Simulated match confidence: 99%.', sources:['1-0','2-0','3-0'], label:'Demographic match', action:'Confirm name match' },
+ { id:'interaction', title:'Apixaban + ibuprofen need a closer look', type:'Medication safety', detail:'Heart & Vascular lists apixaban. Oakwood lists ibuprofen. This combination may increase bleeding risk. Ask Grace’s clinician or pharmacist to review both medicines.', sources:['2-1','1-3'], label:'Potential interaction', action:'Add to doctor discussion' },
 ] as const;
 export type ReviewDecision = 'accepted' | 'kept-separate';
 export type ReviewDecisions = Partial<Record<string, ReviewDecision | 'reviewed'>>;

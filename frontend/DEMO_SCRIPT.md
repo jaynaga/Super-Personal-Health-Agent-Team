@@ -6,18 +6,18 @@ This is a UI mockup, not the full implementation in the supplied product specifi
 
 ## Exact 2–3 minute click path
 
-1. Strong opens as Maya on **My household**, without signing in. Click **Connect health records** to request her own EHR records. **Add a photo ID** → **Take a quick selfie** → **Continue** → **Search the network**. Show **SMART Health IT**, continue, and **Link multiple organizations at once**. Continue → **Retrieve records** and show the completed pull. Identity checks, provider authorization, and retrieval are all simulated. Click **Continue** through to the completion screen, then **Continue to Raj’s access**.
-2. Introduce Maya’s father Raj and her son Leo. In Raj’s **Access & consent**, click **Manage authorization**. Keep **Full access** and the one-year expiration. Click **Simulate invitation to Raj’s phone** → **Verify my identity** → **I’m Raj — approve access** → **Done**. Explain the second-device identity check is simulated.
+1. Strong opens as Simone on **My household**, without signing in. Click **Connect health records** to request her own EHR records. **Add a photo ID** → **Take a quick selfie** → **Continue** → **Search the network**. Show **Riverside General Hospital**, continue, and **Link multiple organizations at once**. Continue → **Retrieve records** and show the completed pull. Identity checks, provider authorization, and retrieval are all simulated. Click **Continue** through to the completion screen, then **Continue to Grace’s access**.
+2. Introduce Simone’s mother Grace and her son Malik. In Grace’s **Access & consent**, click **Manage authorization**. Keep **Full access** and the one-year expiration. Click **Simulate invitation to Grace’s phone** → **Verify my identity** → **I’m Grace — approve access** → **Done**. Explain the second-device identity check is simulated.
 3. Click **Health records** → **Find my records**. In Verify, click **Add a photo ID** and **Take a quick selfie**. Continue.
 4. Click **Search the network**; three seeded matches appear. Continue. Authorize each facility, or **Link multiple organizations at once**. Continue.
-5. Click **Retrieve records**, watch the progress, then Continue. Download the prefilled PDF for Lakeside if desired; it contains Raj’s synthetic verified demographics and the 30-day deadline. Continue → **See original records**.
+5. Click **Retrieve records**, watch the progress, then Continue. Download the prefilled PDF for Lakeside if desired; it contains Grace’s synthetic verified demographics and the 30-day deadline. Continue → **See original records**.
 6. Show three original panels. Click **Build unified record**. Show the medication source chips and click one to inspect the original source. Open **Review** to see all eight findings: brand/generic duplicate, dose conflict, allergy conflict, stale condition, code mapping, discontinued medication, demographic match, and apixaban/ibuprofen interaction. No conflict is silently selected or removed.
-7. Click **Health chat**, then the suggested question **Is Dad taking anything that interacts with his new blood thinner?** The prewritten educational answer links to both source records and advises checking with his clinician. Add a caregiver note in the right panel; it persists locally and can be deleted. Type “Remember Dad prefers afternoon visits” to demonstrate a remembered note. The chat is deterministic, not a live AI assistant.
-8. Return to **My household** for upcoming appointments, Leo’s vaccine reminder, and Raj’s review items. **Connected sources** includes a revocation control, demo request tracker, and profile-specific audit history.
+7. Click **Health chat**, then the suggested question **Is Mom taking anything that interacts with her new blood thinner?** The prewritten educational answer links to both source records and advises checking with her clinician. Add a caregiver note in the right panel; it persists locally and can be deleted. Type “Remember Mom prefers afternoon visits” to demonstrate a remembered note. The chat is deterministic, not a live AI assistant.
+8. Return to **My household** for upcoming appointments, Malik’s vaccine reminder, and Grace’s review items. **Connected sources** includes a revocation control, demo request tracker, and profile-specific audit history.
 
 ## Optional interactions
 
-- **Access & consent → Simulate Raj revoking access** locks Raj’s record and chat. Reauthorize to continue.
+- **Access & consent → Simulate Grace revoking access** locks Grace’s record and chat. Reauthorize to continue.
 - **Connected sources → Activity & audit log** shows browser-local access events.
 - **Export demo FHIR** downloads a minimal synthetic Patient Bundle.
 - **Settings & preferences → Reset demo** restores the original fixture state.

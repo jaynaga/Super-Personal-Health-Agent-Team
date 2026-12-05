@@ -20,7 +20,7 @@ test('mobile medication citations point to the facilities that actually report t
   for (const medication of raj.medications) assert.deepEqual(medication.sources, expected[medication.label], medication.label);
   assert.ok(raj.sources[0].rows.some(row => row.value === 'Lipitor 20 mg daily'));
   assert.ok(raj.sources[1].rows.some(row => row.value === 'Atorvastatin 20 mg daily'));
-  assert.match(raj.sources[0].rows[0].value, /^Raj Patel/);
+  assert.match(raj.sources[0].rows[0].value, /^Grace Sebastien/);
   assert.ok(raj.sources[0].rows.some(row => row.value.includes('HbA1c 7.1%')));
 });
 

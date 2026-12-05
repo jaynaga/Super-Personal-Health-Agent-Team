@@ -31,7 +31,7 @@ npm ci
 npm run dev
 ```
 
-The Next.js server proxies `/api/*` to `BACKEND_URL` (default `http://127.0.0.1:8000`, see `.env.example`), so the browser stays same-origin and no CORS setup is needed. Requests carry the selected demo account (Maya, Raj, or Leo) in `X-Acting-User`; the backend enforces household permissions.
+The Next.js server proxies `/api/*` to `BACKEND_URL` (default `http://127.0.0.1:8000`, see `.env.example`), so the browser stays same-origin and no CORS setup is needed. Requests carry the selected demo account (Simone, Grace, or Malik) in `X-Acting-User`; the backend enforces household permissions.
 
 When connected (top bar shows “Care agent”):
 

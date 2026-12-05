@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { conditions, expandRecordRows, groupCitations, issues, medications, recordSources, restoreReconciliation } from './data.ts';
 
-test('all eight Raj findings and all unified medications cite existing resources', () => {
+test('all eight Grace findings and all unified medications cite existing resources', () => {
  assert.equal(issues.length, 8);
  for (const item of [...issues, ...medications]) {
   assert.ok(item.sources.length);
@@ -12,7 +12,7 @@ test('all eight Raj findings and all unified medications cite existing resources
 
 test('demographic evidence preserves the recorded name and exact patient IDs', () => {
  const source = recordSources.raj[0];
- assert.equal(source.patientName, 'Raj Patel');
+ assert.equal(source.patientName, 'Grace Sebastien');
  assert.equal(source.patientId, '1-0');
  assert.deepEqual(groupCitations(recordSources.raj, issues.find(issue => issue.id === 'name').sources), [
   { facility:0, resources:['1-0'] },

@@ -14,6 +14,9 @@ test('proxy permissions distinguish active, expired, pending and revoked grants'
   assert.equal(permission('raj', raj, { ...grant, status: 'revoked' }), 'self');
   assert.equal(permission('leo', raj, grant), 'none');
   assert.equal(permission('maya', teen), 'none');
+  assert.equal(permission('desmond', raj), 'limited');
+  assert.equal(permission('desmond', { id: 'leo', age: 12 }), 'limited');
+  assert.equal(permission('desmond', { id: 'maya', age: 55 }), 'none');
 });
 
 test('teen proxy excludes all three sensitive categories, even if an old grant says full', () => {

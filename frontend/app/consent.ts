@@ -8,6 +8,13 @@ export const seedGrants: Record<string, Grant> = {
   leo: { scope: 'Full access', expiry: '2027-12-05', proof: 'Parent attestation', status: 'active' },
 };
 
+export const partnerGrants: Record<string, Record<string, Grant>> = {
+  desmond: {
+    raj: { scope: 'Limited access', expiry: '2027-12-05', proof: 'Patient delegation', status: 'active' },
+    leo: { scope: 'Limited access', expiry: '2027-12-05', proof: 'Parent attestation', status: 'active' },
+  },
+};
+
 export const teenRecords = [
   { category: 'general', title: 'Annual wellness visit' },
   { category: 'reproductive', title: 'Reproductive health consultation' },
@@ -25,7 +32,8 @@ export function calendarDate(date = new Date()) {
 
 export function permission(actor: string, member: { id: string; age: number }, grant?: Grant, today = calendarDate()) {
   if (actor === member.id) return 'self';
-  if (actor !== 'maya' || !grant) return 'none';
+  if (actor !== 'maya') grant = partnerGrants[actor]?.[member.id];
+  if (!grant) return 'none';
   if (grant.status !== 'active') return grant.status;
   if (grant.expiry < today) return 'expired';
   return grant.scope === 'Limited access' || (member.age >= 13 && member.age < 18) ? 'limited' : 'full';

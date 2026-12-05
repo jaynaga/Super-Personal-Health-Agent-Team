@@ -19,8 +19,8 @@ type Props = {
 };
 
 const suggestions: Record<string, string[]> = {
- raj: ['Is Dad taking anything that interacts with his new blood thinner?', 'Why are there two metformin doses?', 'Summarize Dad’s record for his next appointment.'],
- leo: ['Which vaccines is Leo due for?', 'Summarize Leo’s health record.'],
+ raj: ['Is Mom taking anything that interacts with her new blood thinner?', 'Why are there two metformin doses?', 'Summarize Mom’s record for her next appointment.'],
+ leo: ['Which vaccines is Malik due for?', 'Summarize Malik’s health record.'],
  maya: ['Can you summarize my health record?', 'What should I ask at my next visit?'],
 };
 

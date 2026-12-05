@@ -1,7 +1,7 @@
 export type Person = { id: string; name: string; full: string; age: number; role: string; initials: string; color: string; dob: string; born?: string; residence?: string; sources: number; last: string; status: string };
 export const people: Person[] = [
  { id:'maya', name:'Maya', full:'Maya Sebastien', age:45, role:'You', initials:'MS', color:'peach', dob:'March 12, 1981', sources:2, last:'Updated 2 hours ago', status:'Headache plan on track' },
- { id:'raj', name:'Grace', full:'Grace Sebastien', age:80, role:'Grandmother', initials:'GS', color:'sage', dob:'November 2, 1946', born:'St. Thomas, U.S. Virgin Islands', residence:'Salterra at Dunedin', sources:4, last:'Updated 18 minutes ago', status:'2 open care gaps' },
+ { id:'grace', name:'Grace', full:'Grace Sebastien', age:80, role:'Grandmother', initials:'GS', color:'sage', dob:'November 2, 1946', born:'St. Thomas, U.S. Virgin Islands', residence:'Salterra at Dunedin', sources:4, last:'Updated 18 minutes ago', status:'2 open care gaps' },
  { id:'leo', name:'Leo', full:'Leo Sebastien', age:8, role:'Child', initials:'LS', color:'lavender', dob:'May 9, 2018', sources:2, last:'Updated yesterday', status:'Flu vaccine not documented' },
 ];
 export type Facility = { name:string; short:string; network:string; kind:string; count:number; date:string; doctor:string; color:string };
@@ -26,7 +26,7 @@ type SourceResource = { id:ResourceId; type:string; value:string };
 type RecordSource = { patientId:ResourceId; patientName?:string; resources:SourceResource[] };
 
 export const recordSources: Record<string, RecordSource[]> = {
- raj:[
+ grace:[
   { patientId:'1-0', patientName:'Grace Sebastien', resources:[
    { id:'1-1', type:'MedicationStatement', value:'Amlodipine 5 mg once daily' },
    { id:'1-2', type:'MedicationStatement', value:'Apixaban 5 mg twice daily' },
@@ -57,6 +57,8 @@ export const recordSources: Record<string, RecordSource[]> = {
    { id:'4-2', type:'Condition', value:'Osteoarthritis of knee · SNOMED 239873007' },
    { id:'4-3', type:'Encounter', value:'Post discharge follow up · Oct 22, 2026 · reason: accidental fall' },
    { id:'4-4', type:'Task', value:'Prescriber review of meclizine discrepancy · in progress' },
+   { id:'4-5', type:'Task', value:'Physical therapy fall prevention evaluation · not arranged · overdue since Nov 16, 2026' },
+   { id:'4-6', type:'CarePlan', value:'Post fall transition of care plan · active' },
   ] },
  ],
  maya:[
@@ -66,6 +68,7 @@ export const recordSources: Record<string, RecordSource[]> = {
    { id:'1-3', type:'CarePlan', value:'Headache self management plan (sleep and hydration) · May 12, 2026' },
    { id:'1-4', type:'Encounter', value:'Telehealth check in: headache plan · Nov 10, 2026' },
    { id:'1-5', type:'Observation', value:'Blood pressure 114/78 mmHg · Sep 15, 2026' },
+   { id:'1-6', type:'Task', value:'Schedule 2027 annual preventive visit · due Feb 15, 2027' },
   ] },
   { patientId:'2-0', resources:[
    { id:'2-1', type:'Observation', value:'Wearable · average sleep 7.1 h in Nov 2026 (6.5 h in Jan)' },
@@ -98,7 +101,7 @@ export function groupCitations(sources: RecordSource[], ids: readonly ResourceId
 
 export const issues = [
  { id:'dose', title:'Meclizine is on one list but not the other', type:'Needs your review', detail:'Salterra’s medication list includes meclizine 12.5 mg as needed for dizziness. Riverside’s Oct 16 discharge list does not. Star flagged the difference and changed nothing; prescriber review at Oakwood is in progress.', sources:['1-5','3-7','4-4'], label:'Medication discrepancy', action:'Mark discussed with prescriber' },
- { id:'allergy', title:'Physical therapy evaluation not arranged', type:'Open care gap', detail:'Riverside’s discharge summary recommends a fall prevention PT evaluation. It hasn’t been arranged (overdue since Nov 16). A call is proposed and waits for Maya’s explicit approval.', sources:['3-7'], label:'Care gap', action:'Add to follow-up list' },
+ { id:'allergy', title:'Physical therapy evaluation not arranged', type:'Open care gap', detail:'Riverside’s discharge summary recommends a fall prevention PT evaluation. It hasn’t been arranged (overdue since Nov 16). A call is proposed and waits for Maya’s explicit approval.', sources:['3-7','4-5'], label:'Care gap', action:'Add to follow-up list' },
  { id:'brand', title:'Apixaban appears in three sources', type:'Duplicate found', detail:'Salterra, Heart & Vascular and Riverside each list apixaban 5 mg twice daily.', groupedDetail:'Shown once with all three original entries retained.', sources:['1-2','2-2','3-2'], label:'Same medication', action:'Accept grouping' },
  { id:'stale', title:'Meclizine was carried over from Massac', type:'Review suggested', detail:'Salterra’s entry notes meclizine came over with the June 2025 transition from Massac Nursing Home. It is flagged for review, not removed.', sources:['1-5','1-7'], label:'Carried-over medication', action:'Mark for clinician review' },
  { id:'code', title:'One fall, documented twice', type:'Duplicate found', detail:'Riverside recorded the Oct 14 accidental fall (SNOMED 217082002); Oakwood’s Oct 22 follow-up lists the same fall as the visit reason.', groupedDetail:'Shown as one event with both source entries.', sources:['3-5','4-3'], label:'Same event', action:'Accept grouping' },
@@ -121,7 +124,7 @@ export function restoreReconciliation(saved:SavedReconciliation) {
  const decisions = saved.decisions ?? Object.fromEntries(
   issues.filter(issue=>legacyReviewed.includes(issue.id)).map(issue=>[issue.id,'reviewed' as const]),
  );
- const builtMembers = saved.builtMembers ?? (saved.built===true ? ['raj'] : []);
+ const builtMembers = saved.builtMembers ?? (saved.built===true ? ['grace'] : []);
  return {decisions,builtMembers};
 }
 

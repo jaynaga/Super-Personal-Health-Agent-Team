@@ -4,7 +4,7 @@ export type Grant = { scope: Scope; expiry: string; proof: Proof; status: 'activ
 export type Audit = { text: string; time: string; person: string; actor?: string };
 
 export const seedGrants: Record<string, Grant> = {
-  raj: { scope: 'Full access', expiry: '2027-01-20', proof: 'Patient delegation', status: 'active' },
+  grace: { scope: 'Full access', expiry: '2027-01-20', proof: 'Patient delegation', status: 'active' },
   leo: { scope: 'Full access', expiry: '2036-05-09', proof: 'Guardian verification', status: 'active' },
 };
 

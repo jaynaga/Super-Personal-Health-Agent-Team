@@ -47,9 +47,9 @@ export function messageCitations(profile: string, message: ChatMessage): Citatio
  if (message.emergency) return [];
  if (message.citations) return message.citations;
  if (!message.sources?.length) return [];
- if (profile === 'raj' && message.text.includes('fell on October 14')) return [cite(2, 4, 5, 6), cite(0, 5), cite(3, 2), cite(1, 2)];
- if (profile === 'raj' && message.text.includes('carried over from Massac')) return [cite(0, 4), cite(2, 6), cite(3, 3)];
- if (profile === 'raj' && message.text.includes('takes apixaban 5 mg twice daily')) return [cite(0, 1), cite(1, 1, 2), cite(2, 1)];
+ if (profile === 'grace' && message.text.includes('fell on October 14')) return [cite(2, 4, 5, 6), cite(0, 5), cite(3, 2, 3, 4, 5), cite(1, 2)];
+ if (profile === 'grace' && message.text.includes('carried over from Massac')) return [cite(0, 4), cite(2, 6), cite(3, 3)];
+ if (profile === 'grace' && message.text.includes('takes apixaban 5 mg twice daily')) return [cite(0, 1), cite(1, 1, 2), cite(2, 1)];
  if (profile === 'leo') return [cite(0, 0, 1)];
  if (profile === 'maya') return [cite(0, 0, 1)];
  return [];
@@ -57,11 +57,11 @@ export function messageCitations(profile: string, message: ChatMessage): Citatio
 
 type Topic = { match: RegExp; text: string; citations: Citation[] };
 const recordTopics: Record<string, Topic[]> = {
- raj: [
+ grace: [
   {
    match: /\b(?:falls?|fell|fallen|hip|discharge\w*|hospital|emergency|outstanding|happened|summary|summarize|overview)\b/,
    text: 'Grandma fell on October 14 and was seen in Riverside’s emergency department with a left hip contusion. She stayed overnight for observation and returned to Salterra at Dunedin on October 16. Salterra did a safety review on October 20, Oakwood saw her on October 22, and Heart & Vascular reviewed her anticoagulation on November 4.\n\nStill outstanding: the meclizine discrepancy awaits prescriber review, and the physical therapy fall prevention evaluation hasn’t been arranged.',
-   citations: [cite(2, 4, 5, 6), cite(0, 5), cite(3, 2), cite(1, 2)],
+   citations: [cite(2, 4, 5, 6), cite(0, 5), cite(3, 2, 3, 4, 5), cite(1, 2)],
   },
   {
    match: /\b(?:meclizine|discrepanc\w*|reconcil\w*|flagged|conflicts?|summary|summarize|overview)\b/,
@@ -82,7 +82,7 @@ const recordTopics: Record<string, Topic[]> = {
  maya: [
   { match: /\b(?:sleep\w*|hydrat\w*|water|headaches?|migraines?|trends?|summary|summarize|overview)\b/, text: 'Since your May 12 migraine follow-up, your monthly averages moved from 6.5 hours of sleep, 1,658 mL of water and 6 headache days in January to 7.1 hours, 2,271 mL and 3 headache days in November. Headache days were more likely after short-sleep and low-water days. This is a pattern in your own data, not a diagnosis.', citations: [cite(1, 0, 1, 2), cite(0, 2)] },
   { match: /\b(?:medications?|meds|sumatriptan|summary|summarize|overview)\b/, text: 'Oakwood lists sumatriptan 50 mg as needed for migraine. Check with your clinician before making changes.', citations: [cite(0, 0, 1)] },
-  { match: /\b(?:visit|appointment|annual|physical|ask)\b/, text: 'Your 2027 annual preventive visit at Oakwood isn’t scheduled yet; the reminder is due by February 15, 2027. Your last check-in was a November 10 telehealth visit about your headache plan.', citations: [cite(0, 3)] },
+  { match: /\b(?:visit|appointment|annual|physical|ask)\b/, text: 'Your 2027 annual preventive visit at Oakwood isn’t scheduled yet (due by February 15, 2027). Questions you could bring:\n• Is the sleep and hydration plan from May 12 still the right plan, given 3 headache days in November versus 6 in January?\n• How often should you use sumatriptan, and when should you call?\n• Should Oakwood keep receiving your wearable, nutrition and headache trend summary?\n\nThese are questions to discuss, not medical advice.', citations: [cite(0, 5, 2, 0), cite(1, 0, 1, 2)] },
  ],
 };
 

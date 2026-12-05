@@ -27,8 +27,14 @@ function mentionsAcuteStroke(text: string) {
 
 function mentionsOverdose(text: string) {
  // A risk question is no longer hypothetical after an intake reported anywhere in the message.
- const affirmativeIntake = text.replace(/\b(?:(?:has|have|had|was|were|is|are|did)(?:n'?t| not)|not|never)(?: (?:yet|ever|actually|already|even|been))* (?:took|taken|swallowed|ingested)\b/g, '');
- const reportedIntake = /\b(?:took|taken|swallowed|ingested)\b/.test(affirmativeIntake);
+ const reportedIntake = [...text.matchAll(/\b(?:took|taken|swallowed|ingested)\b/g)].some(mention => {
+  const before = text.slice(0, mention.index);
+  const after = text.slice(mention.index + mention[0].length);
+  const deniesIntake = /\b(?:(?:has|have|had|was|were|is|are|did)(?:n'?t| not)|not|never)(?: (?:yet|ever|actually|already|even|been))* $/.test(before);
+  // "Never taken this much before" compares amounts; it does not deny any intake.
+  const comparesAmount = /^ (?:this|that|so|as) (?:much|many)\b/.test(after);
+  return !deniesIntake || comparesAmount;
+ });
  return text.split(/[.!?;]+|\b(?:and|but|however|yet)\b/).some(clause => {
   if (!/\boverdos(?:e[ds]?|ing)\b/.test(clause)) return false;
   if (reportedIntake || /\boverdos(?:ed|ing)\b/.test(clause)) return true;

@@ -108,6 +108,14 @@ test('hypothetical dose-risk questions retain records without hiding actual over
  }
 });
 
+test('comparisons with previous intake do not deny a possible current overdose', () => {
+ for (const statement of ['Dad has never taken this much metformin before.', "Dad hasn't swallowed so many metformin tablets before.", 'Dad has never ingested that much metformin before.', 'Dad has never taken as much metformin before.']) {
+  const { answer } = askRaj(`${statement} Could this cause an overdose?`);
+  assert.equal(answer.emergency, true, statement);
+  assert.equal(answer.citations, undefined, statement);
+ }
+});
+
 test('does not save requests for information about medication changes', () => {
  for (const text of [
   'Explain why Dad stopped taking ibuprofen',

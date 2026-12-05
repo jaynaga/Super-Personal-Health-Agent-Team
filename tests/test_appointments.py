@@ -112,6 +112,26 @@ def test_changed_availability_and_stale_revision_require_new_review(c):
     assert c.post(f"{B}/tasks/{task['id']}/request", headers=MAYA, json={"slot_id": "slot_rv_4"}).status_code == 409
 
 
+def test_taken_slot_approval_persists_stale_request_without_approving_task(c):
+    tid = proposed(c)["id"]
+    first = choose(c, tid, "slot_rv_1")
+    c.post("/v1/demo/slots/slot_rv_1/unavailable", headers=MAYA).raise_for_status()
+
+    assert approve(c, tid, first["revision"]).status_code == 409
+    request = c.get(f"{B}/tasks/{tid}/request", headers=MAYA).raise_for_status().json()["request"]
+    task, = c.get(B + "/tasks", headers=MAYA).raise_for_status().json()
+    assert (request["status"], task["request_status"]) == ("stale", "stale")
+    assert task["state"] == "PROPOSED"
+    assert task["actions"] == []
+    assert task["request_id"] is None
+
+    replacement = choose(c, tid, "slot_rv_2")
+    assert replacement["request_status"] == "prepared"
+    approved = approve(c, tid, replacement["revision"]).raise_for_status().json()
+    assert (approved["state"], approved["request_status"]) == ("REQUESTED", "submitted")
+    assert [action["event_type"] for action in approved["actions"]] == ["APPROVED", "REQUESTED"]
+
+
 def test_provider_failure_recovers_and_no_availability_is_reported(c):
     task = proposed(c)
     chosen = choose(c, task["id"], "slot_rv_1")

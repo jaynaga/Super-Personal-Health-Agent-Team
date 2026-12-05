@@ -11,7 +11,7 @@ from pydantic import ValidationError
 from .access import MEMBERS, mentioned_members, relationship
 from .context import is_negated, retrieve
 from .domain import ChatOutput, ReviewOutput
-from .coordination import coordinate, label, seed_directory
+from .coordination import AppointmentSlotUnavailable, coordinate, label, seed_directory
 from .fixtures import fixture, morning_environment, seed, upstream_due
 from .model import ModelFailure, correction
 from .store import (MORNING, PROFILES, add_memory, connect, encode, initialize, insert_event, now,
@@ -293,8 +293,16 @@ class Service:
             return {"clock": when, "injected_event_ids": injected, "runs": self.tick("demo_clock")}
 
     def transition(self, pid, tid, action, client_id, expected_revision=None, actor=None):
-        with self.lock(pid), connect(self.path) as db:
-            return act(db, pid, tid, action, client_id, expected_revision, actor or pid)
+        with self.lock(pid):
+            try:
+                with connect(self.path) as db:
+                    return act(db, pid, tid, action, client_id, expected_revision, actor or pid)
+            except AppointmentSlotUnavailable as exc:
+                with connect(self.path) as db:
+                    db.execute("""UPDATE requests SET status='stale'
+                                  WHERE profile_id=? AND task_id=? AND slot_id=? AND status='prepared'""",
+                               (pid, tid, exc.slot_id))
+                raise
 
     def confirm(self, body):
         pid, tid = body.profile_id, body.task_id

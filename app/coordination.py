@@ -162,6 +162,12 @@ def prepare_request(db, pid, tid, actor, slot_id):
     return shared
 
 
+class AppointmentSlotUnavailable(HTTPException):
+    def __init__(self, slot_id):
+        super().__init__(409, "That appointment time is no longer available. Choose another option and review again.")
+        self.slot_id = slot_id
+
+
 def submit_request(db, pid, tid, actor):
     """Called only from an approval. Rechecks availability so a changed slot requires a new review."""
     request = one(db, "SELECT * FROM requests WHERE profile_id=? AND task_id=?", (pid, tid))
@@ -173,8 +179,7 @@ def submit_request(db, pid, tid, actor):
         raise HTTPException(503, "The simulated provider is unavailable. Nothing was submitted; try again shortly.")
     slot = one(db, "SELECT status FROM slots WHERE id=?", (request["slot_id"],))
     if slot["status"] != "open":
-        db.execute("UPDATE requests SET status='stale' WHERE task_id=?", (tid,))
-        raise HTTPException(409, "That appointment time is no longer available. Choose another option and review again.")
+        raise AppointmentSlotUnavailable(request["slot_id"])
     db.execute("UPDATE slots SET status='held' WHERE id=?", (request["slot_id"],))
     db.execute("UPDATE requests SET status='submitted',updated_at=? WHERE task_id=?", (now(db), tid))
     record(db, pid, tid, actor, "submit_appointment_request", {"slot_id": request["slot_id"]}, {"status": "submitted"})

@@ -13,21 +13,21 @@ from .store import encode, now, one, rows, scoped, uid
 
 ZONE = ZoneInfo("America/New_York")
 PROVIDERS = {
-    "prov_rivera": {"name": "Dr. Elena Rivera", "practice": "Riverside Primary Care", "specialty": "Primary care",
+    "prov_oakwood": {"name": "Oakwood primary care team", "practice": "Oakwood Family Practice", "specialty": "Primary care",
                     "provider_ref": "SYN-NPI-1001", "networks": ["synthetic-silver-hmo", "synthetic-ppo"], "record": "rec_r_pcp"},
     "prov_chen": {"name": "Dr. Lily Chen", "practice": "Primary care clinic", "specialty": "Primary care",
                   "provider_ref": "SYN-NPI-1002", "networks": ["synthetic-ppo"], "record": "rec_a_pcp"},
 }
-PCP = {"raj": "prov_rivera", "maya": "prov_rivera"}
+PCP = {"grace": "prov_oakwood", "maya": "prov_oakwood"}
 # A structured stand-in for an insurance card on file. A card does not establish eligibility or network status.
 COVERAGE = {
-    "raj": {"plan_id": "synthetic-silver-hmo", "plan_name": "Synthetic Medicare Advantage Silver HMO",
-            "member_ref": "SYN-RP-48213", "coverage_end": "2026-12-31"},
-    "maya": {"plan_id": "synthetic-ppo", "plan_name": "Synthetic Commercial PPO", "member_ref": "SYN-MP-30577", "coverage_end": "2026-12-31"},
+    "grace": {"plan_id": "synthetic-silver-hmo", "plan_name": "Synthetic Medicare Advantage Silver HMO",
+            "member_ref": "SYN-GS-48213", "coverage_end": "2026-12-31"},
+    "maya": {"plan_id": "synthetic-ppo", "plan_name": "Synthetic Commercial PPO", "member_ref": "SYN-MS-30577", "coverage_end": "2026-12-31"},
     "sarah": {"plan_id": "synthetic-ppo", "plan_name": "Synthetic Commercial PPO", "member_ref": "SYN-SM-77120", "coverage_end": "2026-12-31"},
 }
-SLOTS = [("slot_rv_1", "prov_rivera", "2026-04-16T15:30:00-04:00"), ("slot_rv_2", "prov_rivera", "2026-04-17T09:00:00-04:00"),
-         ("slot_rv_3", "prov_rivera", "2026-04-20T08:30:00-04:00"), ("slot_rv_4", "prov_rivera", "2026-04-22T13:00:00-04:00"),
+SLOTS = [("slot_ok_1", "prov_oakwood", "2026-04-16T15:30:00-04:00"), ("slot_ok_2", "prov_oakwood", "2026-04-17T09:00:00-04:00"),
+         ("slot_ok_3", "prov_oakwood", "2026-04-20T08:30:00-04:00"), ("slot_ok_4", "prov_oakwood", "2026-04-22T13:00:00-04:00"),
          ("slot_ch_1", "prov_chen", "2026-04-15T10:30:00-04:00"), ("slot_ch_2", "prov_chen", "2026-04-15T16:00:00-04:00")]
 READ_TOOLS = ("get_primary_care_provider", "get_insurance_coverage", "check_eligibility", "check_network",
               "get_scheduling_preferences", "find_appointments")

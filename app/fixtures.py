@@ -61,16 +61,17 @@ def seed(db, variant="main", demo=True, only=None):
                 observation_type="resting_heart_rate", value=64, unit="bpm"),
     ]
     events += [
-        fixture("maya", "rec_m_physical", "ehr", "Riverside Primary Care", "clinical_encounter",
-                "2026-01-15T09:00:00-05:00", "Annual physical. No chronic conditions documented."),
-        fixture("leo", "rec_l_wellchild", "ehr", "Pediatric clinic", "clinical_encounter",
-                "2026-02-03T16:00:00-05:00", "Well-child visit. Immunizations up to date."),
-        fixture("raj", "rec_r_pcp", "ehr", "Riverside Primary Care", "clinical_fact", "2026-02-20T10:00:00-05:00",
-                "Primary care provider: Dr. Elena Rivera, Riverside Primary Care. Hypertension managed with amlodipine."),
-        fixture("raj", "rec_r_cardiology", "ehr", "Hudson Heart Center", "clinical_encounter", "2026-03-18T14:00:00-04:00",
-                "Cardiology visit. Blood pressure 148/92. Amlodipine dose increased by the cardiologist."),
-        fixture("raj", "wear_r_steps", "wearable", "Apple Watch", "wearable_observation", "2026-04-13T20:00:00-04:00",
-                "Step count 3,400 on April 13.", device_id="apple-watch-raj", observation_type="step_count", value=3400, unit="steps"),
+        fixture("maya", "rec_m_physical", "ehr", "Oakwood Family Practice", "clinical_encounter",
+                "2026-02-10T09:00:00-05:00", "Annual preventive visit. Migraine without aura since 2021, sumatriptan 50 mg as needed."),
+        fixture("maya", "wear_m_sleep", "wearable", "Consumer wrist wearable", "wearable_observation", "2026-04-13T07:00:00-04:00",
+                "Sleep duration 6.4 hours for the night of April 12 to 13.", device_id="wearable-maya",
+                observation_type="sleep_duration", value=6.44, unit="h"),
+        fixture("leo", "rec_l_wellchild", "ehr", "Willow Pediatrics", "clinical_encounter",
+                "2025-11-18T09:00:00-05:00", "Well child preventive visit. Seasonal influenza vaccine given."),
+        fixture("grace", "rec_r_pcp", "ehr", "Oakwood Family Practice", "clinical_fact", "2026-02-24T09:00:00-05:00",
+                "Primary care provider: Oakwood primary care team, Oakwood Family Practice. Essential hypertension managed with amlodipine 5 mg once daily."),
+        fixture("grace", "rec_r_cardiology", "ehr", "Salterra at Dunedin", "clinical_encounter", "2026-03-17T10:00:00-04:00",
+                "Quarterly care conference. Atrial fibrillation on apixaban 5 mg twice daily. Blood pressure 131/75 at the March wellness check."),
     ]
     if variant != "no_care_plan":
         events.append(fixture("sarah", "rec_a_discharge", "ehr", "Hospital B / Emergency", "care_plan",
@@ -84,8 +85,8 @@ def seed(db, variant="main", demo=True, only=None):
                            ("daniel", "msg_b_read", "I read a book every evening before bed."),
                            ("emma", "msg_c_soccer", "I play soccer after school on Tuesdays."),
                            ("ruth", "msg_d_walk", "I walk around the block after lunch most days."),
-                           ("raj", "msg_r_walk", "I take a short walk with Leo after dinner most evenings."),
-                           ("maya", "msg_m_yoga", "I do yoga on Saturday mornings."),
+                           ("grace", "msg_r_walk", "I walk the garden path at Salterra after lunch most days."),
+                           ("maya", "msg_m_yoga", "I keep a water bottle at my desk to drink more during the workday."),
                            ("leo", "msg_l_chess", "I go to chess club on Thursdays.")]:
         if pid not in members:
             continue
@@ -107,10 +108,10 @@ def seed(db, variant="main", demo=True, only=None):
 # A synthetic upstream clinical feed. Records become available at their timestamp and are pulled by `sync`,
 # from both the scheduled worker and the presenter control, through the same idempotent ingestion path.
 UPSTREAM = [
-    fixture("raj", "upstream_r_bmp", "ehr", "Hudson Heart Center", "clinical_fact", "2026-04-14T07:00:00-04:00",
-            "Basic metabolic panel within reference range."),
-    fixture("raj", "upstream_r_followup", "ehr", "Hudson Heart Center", "care_plan", "2026-04-14T07:30:00-04:00",
-            "Cardiology follow-up note. Blood pressure remains above goal after the amlodipine increase. "
+    fixture("grace", "upstream_r_bmp", "ehr", "Salterra at Dunedin", "clinical_fact", "2026-04-14T07:00:00-04:00",
+            "Monthly resident wellness check. Blood pressure 134/76."),
+    fixture("grace", "upstream_r_followup", "ehr", "Heart & Vascular Center", "care_plan", "2026-04-14T07:30:00-04:00",
+            "Care coordination note. Blood pressure readings have trended up since February on amlodipine 5 mg. "
             "Arrange a primary care follow-up within 14 days for a blood pressure recheck.",
             care_plan_items=[dict(external_item_id="pcp-recheck-1", action_type="arrange_followup",
                                   instruction="Arrange a primary care follow-up within 14 days for a blood pressure recheck.",

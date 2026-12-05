@@ -28,7 +28,7 @@ class Payload(Model):
     appointment_at: AwareDatetime | None = None
     correction_of: Id | None = None
     device_id: Id | None = None
-    observation_type: Literal["sleep_duration", "step_count", "resting_heart_rate"] | None = None
+    observation_type: Literal["sleep_duration", "step_count", "resting_heart_rate", "fall_event", "safe_zone_exit"] | None = None
     value: float | None = None
     unit: Annotated[str, Field(min_length=1, max_length=20)] | None = None
 

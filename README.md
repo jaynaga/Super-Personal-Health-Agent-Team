@@ -102,7 +102,7 @@ Live reasoning quality and clinical suitability require independent evaluation.
 
 ## STAR household release
 
-- Households: Sebasten (Emily account owner; Grace care recipient; Leo child) and Morgan (Sarah, Daniel, Emma, Ruth).
+- Households: Sebasten (Maya Sebastian account owner; Grace care recipient; Leo child) and Morgan (Sarah, Daniel, Emma, Ruth). Maya retains the legacy internal member ID `emily` for compatibility with existing records and grants.
 - Every request needs a synthetic `X-Acting-User`; missing or unknown identity is rejected (`HOUSEHOLD_AUTH=required`).
 - Proactive conversation messages grounded in caregiver observations and clinician plans, scheduling preferences and
   approval-gated appointment coordination with simulated PCP, insurance, eligibility, network, slots and confirmation.

@@ -68,6 +68,8 @@ def seed(db, variant="main", demo=True, only=None):
                 observation_type="sleep_duration", value=6.44, unit="h"),
         fixture("leo", "rec_l_wellchild", "ehr", "Willow Pediatrics", "clinical_encounter",
                 "2025-11-18T09:00:00-05:00", "Well child preventive visit. Seasonal influenza vaccine given."),
+        fixture("grace", "rec_r_cognitive", "ehr", "Massac Nursing Home", "clinical_fact", "2024-09-17T10:00:00-04:00",
+                "Resident cognitive and functional assessment. Alzheimer's disease recorded. This diagnosis is not an incapacity determination."),
         fixture("grace", "rec_r_pcp", "ehr", "Oakwood Family Practice", "clinical_fact", "2026-02-24T09:00:00-05:00",
                 "Primary care provider: Oakwood primary care team, Oakwood Family Practice. Essential hypertension managed with amlodipine 5 mg once daily."),
         fixture("grace", "rec_r_cardiology", "ehr", "Salterra at Dunedin", "clinical_encounter", "2026-03-17T10:00:00-04:00",

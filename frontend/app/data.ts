@@ -35,7 +35,7 @@ export const recordSources: Record<string, RecordSource[]> = {
    { id:'1-5', type:'MedicationStatement', value:'Meclizine 12.5 mg as needed for dizziness · carried over from Massac Nursing Home' },
    { id:'1-6', type:'DocumentReference', value:'Post fall safety review · Oct 20, 2026' },
    { id:'1-7', type:'DocumentReference', value:'Transition of care summary: Massac Nursing Home to Salterra at Dunedin · Jun 14, 2025' },
-   { id:'1-8', type:'Condition', value:'Mild cognitive disorder · recorded Sep 2024 · not an incapacity determination' },
+   { id:'1-8', type:'Condition', value:'Alzheimer’s disease · SNOMED 26929004 · recorded Sep 2024 · not an incapacity determination' },
   ] },
   { patientId:'2-0', resources:[
    { id:'2-1', type:'Condition', value:'Atrial fibrillation · SNOMED 49436004' },
@@ -105,7 +105,7 @@ export const issues = [
  { id:'brand', title:'Apixaban appears in three sources', type:'Duplicate found', detail:'Salterra, Heart & Vascular and Riverside each list apixaban 5 mg twice daily.', groupedDetail:'Shown once with all three original entries retained.', sources:['1-2','2-2','3-2'], label:'Same medication', action:'Accept grouping' },
  { id:'stale', title:'Meclizine was carried over from Massac', type:'Review suggested', detail:'Salterra’s entry notes meclizine came over with the June 2025 transition from Massac Nursing Home. It is flagged for review, not removed.', sources:['1-5','1-7'], label:'Carried-over medication', action:'Mark for clinician review' },
  { id:'code', title:'One fall, documented twice', type:'Duplicate found', detail:'Riverside recorded the Oct 14 accidental fall (SNOMED 217082002); Oakwood’s Oct 22 follow-up lists the same fall as the visit reason.', groupedDetail:'Shown as one event with both source entries.', sources:['3-5','4-3'], label:'Same event', action:'Accept grouping' },
- { id:'stopped', title:'A diagnosis is not a capacity decision', type:'Context', detail:'Mild cognitive disorder was recorded in Sep 2024. It is not an incapacity determination and is never used to limit Grace’s choices; she signed her own delegation to Maya.', sources:['1-8'], label:'Consent context', action:'Acknowledge' },
+ { id:'stopped', title:'A diagnosis is not a capacity decision', type:'Context', detail:'Alzheimer’s disease was recorded in Sep 2024. It is not an incapacity determination and is never used to limit Grace’s choices; she signed her own delegation to Maya.', sources:['1-8'], label:'Consent context', action:'Acknowledge' },
  { id:'name', title:'Four facilities matched to Grace', type:'Identity matched', detail:'Salterra, Heart & Vascular, Riverside and Oakwood records share the legal name Grace Sebastien and DOB Nov 2, 1946. Simulated match confidence: 99%.', sources:['1-0','2-0','3-0','4-0'], label:'Demographic match', action:'Confirm name match' },
  { id:'interaction', title:'Blood thinner after a fall', type:'Medication safety', detail:'Grace takes apixaban and had a fall with a left hip contusion on Oct 14. Heart & Vascular reviewed her anticoagulation on Nov 4. Bring bleeding-risk questions to her care team; Star changes nothing.', sources:['1-2','3-6','2-3'], label:'Safety review', action:'Add to doctor discussion' },
 ] as const;
@@ -156,5 +156,5 @@ export const conditions: readonly GroupedRow[] = [
  { name:'Atrial fibrillation', detail:'SNOMED 49436004 · cardiology record', status:'Active', sources:['2-1'] },
  { name:'Essential hypertension', detail:'SNOMED 59621000', status:'Active', sources:['4-1'] },
  { name:'Osteoarthritis of knee', detail:'SNOMED 239873007', status:'Active', sources:['4-2'] },
- { name:'Mild cognitive disorder', detail:'Recorded Sep 2024 · not an incapacity determination', status:'Active', sources:['1-8'] },
+ { name:'Alzheimer’s disease', detail:'SNOMED 26929004 · recorded Sep 2024 · not an incapacity determination', status:'Active', sources:['1-8'] },
 ];

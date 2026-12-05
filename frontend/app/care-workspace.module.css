@@ -47,6 +47,8 @@
 .chatPage .context{margin-bottom:0;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding-inline:0}
 .chatPage .chatNativeSlot{flex:1;min-height:0;min-width:0;display:flex}
 .chatPage .footer,.chatPage .demoControls{display:none}
+/* Short/landscape screens scroll the page instead of squeezing the transcript to zero. */
+@media(max-height:700px){.chatPage .main{height:auto;min-height:100dvh}.chatPage .content{flex:none;width:100%}.chatPage .chatNativeSlot{flex:none;height:520px}}
 .nativeUpdate{padding:0;border:0;font-size:16px;line-height:1.55}
 .nativeUpdate h3{font:500 25px/1.2 Georgia,serif;margin:8px 0 12px}
 .nativeUpdate p{margin:8px 0!important;font-size:inherit}

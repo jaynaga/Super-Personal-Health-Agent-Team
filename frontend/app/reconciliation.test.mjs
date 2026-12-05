@@ -12,7 +12,7 @@ test('all eight Grace findings and all unified medications cite existing resourc
 
 test('demographic evidence preserves the recorded name and exact patient IDs', () => {
  const source = recordSources.grace[0];
- assert.equal(source.patientName, 'Grace Sebastien');
+ assert.equal(source.patientName, 'Grace Sebasten');
  assert.equal(source.patientId, '1-0');
  assert.deepEqual(groupCitations(recordSources.grace, issues.find(issue => issue.id === 'name').sources), [
   { facility:0, resources:['1-0'] },
@@ -43,9 +43,9 @@ test('modern decisions and builds take precedence over legacy values after Undo'
   decisions:{},
   builtMembers:[],
  });
- assert.deepEqual(restoreReconciliation({ decisions:{ brand:'kept-separate' }, builtMembers:['maya'] }), {
+ assert.deepEqual(restoreReconciliation({ decisions:{ brand:'kept-separate' }, builtMembers:['emily'] }), {
   decisions:{ brand:'kept-separate' },
-  builtMembers:['maya'],
+  builtMembers:['emily'],
  });
 });
 

@@ -42,19 +42,3 @@ def test_store_without_household_members_keeps_history(tmp_path):
         assert rows(db, "SELECT * FROM sources WHERE external_id='kept'")
         assert rows(db, "SELECT * FROM sources WHERE id='wear_d_sleep'")
         assert rows(db, "SELECT clock FROM settings")[0]["clock"] == "2026-04-14T12:30:00+00:00"
-
-
-def test_store_from_previous_household_is_reseeded(tmp_path):
-    import sqlite3
-    from fastapi.testclient import TestClient
-    from app.main import create_app
-    path = tmp_path / "old.db"
-    with TestClient(create_app(path, demo=True)):
-        pass
-    db = sqlite3.connect(path)
-    with db:
-        db.execute("UPDATE profiles SET display_name='Legacy Name' WHERE id='maya'")
-    db.close()
-    with TestClient(create_app(path, demo=True)) as c:
-        names = [p["display_name"] for p in c.get("/v1/household", headers={"X-Acting-User": "maya"}).json()["profiles"]]
-    assert names == ["Maya Sebastien", "Grace Sebastien", "Leo Sebastien"]

@@ -10,7 +10,7 @@ type Review = { task: Task; shared: Shared };
 
 const suggestions = (person: Person, actor: string) => person.id === actor
   ? ['What do you remember about my routine?', 'I prefer morning appointments.']
-  : [`Can you help me book ${person.id === 'grace' ? 'her' : `${person.name}’s`} follow-up?`, `${person.id === 'grace' ? 'Grandma' : person.name} prefers morning appointments.`, `What do you know about ${person.name}’s routine?`];
+  : [`Can you help me book ${person.id === 'grace' ? 'her' : `${person.name}’s`} follow-up?`, `${person.id === 'grace' ? 'Mom' : person.name} prefers morning appointments.`, `What do you know about ${person.name}’s routine?`];
 
 export default function LiveCare({ person, actor, health, mark, avatar, notify, onChanged }: Props) {
   const pid = person.id;

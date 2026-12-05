@@ -4,9 +4,9 @@ import { answerChat, extractCareNote, isEmergency } from './chat.ts';
 import { recordSources } from './data.ts';
 
 const people = [
- { id: 'grace', name: 'Grace', full: 'Grace Sebastien', role: 'Grandmother' },
- { id: 'leo', name: 'Leo', full: 'Leo Sebastien', role: 'Child' },
- { id: 'maya', name: 'Maya', full: 'Maya Sebastien', role: 'You' },
+ { id: 'grace', name: 'Grace', full: 'Grace Sebasten', role: 'Grandmother' },
+ { id: 'leo', name: 'Leo', full: 'Leo Sebasten', role: 'Child' },
+ { id: 'emily', name: 'Emily', full: 'Emily Sebasten', role: 'You' },
 ];
 const askGrace = (question, notes = []) => answerChat(question, people[0], people, notes);
 
@@ -129,9 +129,9 @@ test('deduplicates citations by facility while retaining every supporting row', 
 });
 
 test('keeps notes about the active person when a caregiver is mentioned', () => {
- const statement = "Maya helps coordinate Grandma's care with her doctors.";
+ const statement = "Emily helps coordinate Grandma's care with her doctors.";
  assert.equal(askGrace(`Remember ${statement}`).note, statement);
- assert.equal(askGrace('Remember Grandma prefers when Maya comes to visits.').note, 'Grandma prefers when Maya comes to visits.');
+ assert.equal(askGrace('Remember Grandma prefers when Emily comes to visits.').note, 'Grandma prefers when Emily comes to visits.');
  const anotherMember = askGrace('Remember Leo prefers afternoon appointments.');
  assert.equal(anotherMember.note, undefined);
  assert.match(anotherMember.answer.text, /Switch to Leo/);
@@ -146,5 +146,5 @@ test('uses household relationships to resolve the subject of requests and notes'
  }
  assert.match(askGrace('Does my kid need a flu vaccine?').answer.text, /Switch to Leo/);
  assert.equal(askGrace('Grandmother prefers afternoon visits').note, 'Grandmother prefers afternoon visits');
- assert.equal(askGrace('Remember Maya helps coordinate Grandmother’s care.').note, 'Maya helps coordinate Grandmother’s care.');
+ assert.equal(askGrace('Remember Emily helps coordinate Grandmother’s care.').note, 'Emily helps coordinate Grandmother’s care.');
 });

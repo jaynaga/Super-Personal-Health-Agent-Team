@@ -7,17 +7,17 @@ const teen = { id: 'anika', age: 16 };
 
 test('proxy permissions distinguish active, expired, pending and revoked grants', () => {
   const grant = seedGrants.grace;
-  assert.equal(permission('maya', grace, grant, grant.expiry), 'full');
-  assert.equal(permission('maya', grace, grant, '2027-12-06'), 'expired');
-  assert.equal(permission('maya', grace, { ...grant, status: 'pending' }), 'pending');
-  assert.equal(permission('maya', grace, { ...grant, status: 'revoked' }), 'revoked');
+  assert.equal(permission('emily', grace, grant, grant.expiry), 'full');
+  assert.equal(permission('emily', grace, grant, '2027-12-06'), 'expired');
+  assert.equal(permission('emily', grace, { ...grant, status: 'pending' }), 'pending');
+  assert.equal(permission('emily', grace, { ...grant, status: 'revoked' }), 'revoked');
   assert.equal(permission('grace', grace, { ...grant, status: 'revoked' }), 'self');
   assert.equal(permission('leo', grace, grant), 'none');
-  assert.equal(permission('maya', teen), 'none');
+  assert.equal(permission('emily', teen), 'none');
 });
 
 test('teen proxy excludes all three sensitive categories, even if an old grant says full', () => {
-  const access = permission('maya', teen, seedGrants.grace, '2026-12-05');
+  const access = permission('emily', teen, seedGrants.grace, '2026-12-05');
   assert.equal(access, 'limited');
   assert.deepEqual(visibleTeenRecords(access).map(row => row.category), ['general']);
   assert.deepEqual(visibleTeenRecords(permission('anika', teen)).map(row => row.category), [

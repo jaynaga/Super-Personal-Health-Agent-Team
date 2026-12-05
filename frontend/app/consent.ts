@@ -25,7 +25,7 @@ export function calendarDate(date = new Date()) {
 
 export function permission(actor: string, member: { id: string; age: number }, grant?: Grant, today = calendarDate()) {
   if (actor === member.id) return 'self';
-  if (actor !== 'maya' || !grant) return 'none';
+  if (actor !== 'emily' || !grant) return 'none';
   if (grant.status !== 'active') return grant.status;
   if (grant.expiry < today) return 'expired';
   return grant.scope === 'Limited access' || (member.age >= 13 && member.age < 18) ? 'limited' : 'full';

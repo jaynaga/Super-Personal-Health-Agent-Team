@@ -51,7 +51,7 @@ export default function ProxyFlow({ member, grant, save, close }: {
     </>}
     {stage === 'phone' && <div className="phone-stage">
       <div className="phone-frame"><span className="phone-notch"/><span className="phone-time">9:41</span><h3>Hi, {member.name}.</h3>
-        <p>Maya Sebastien would like to help manage your care.</p><div><strong>{scope}</strong><small>Until {expiry}</small><small>For {member.full}</small></div>
+        <p>Emily Sebasten would like to help manage your care.</p><div><strong>{scope}</strong><small>Until {expiry}</small><small>For {member.full}</small></div>
         {verified ? <><span className="phone-verified"><ShieldCheck size={14}/> Identity verified · simulated</span>
           <button className="button" onClick={() => submit('Patient delegation')}>I’m {member.name} — approve access <Check size={14}/></button></>
           : <button className="button" onClick={() => setVerified(true)}>Verify my identity</button>}

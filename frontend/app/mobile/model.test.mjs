@@ -20,7 +20,7 @@ test('mobile medication citations point to the facilities that actually report t
   for (const medication of grace.medications) assert.deepEqual(medication.sources, expected[medication.label], medication.label);
   assert.ok(grace.sources[0].rows.some(row => row.value.startsWith('Meclizine 12.5 mg')));
   assert.ok(grace.sources[1].rows.some(row => row.value === 'Apixaban 5 mg twice daily'));
-  assert.match(grace.sources[0].rows[0].value, /^Grace Sebastien/);
+  assert.match(grace.sources[0].rows[0].value, /^Grace Sebasten/);
   assert.ok(grace.sources[0].rows.some(row => row.value.includes('Blood pressure 130/71')));
 });
 

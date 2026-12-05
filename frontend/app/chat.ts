@@ -51,7 +51,7 @@ export function messageCitations(profile: string, message: ChatMessage): Citatio
  if (profile === 'grace' && message.text.includes('carried over from Massac')) return [cite(0, 4), cite(2, 6), cite(3, 3)];
  if (profile === 'grace' && message.text.includes('takes apixaban 5 mg twice daily')) return [cite(0, 1), cite(1, 1, 2), cite(2, 1)];
  if (profile === 'leo') return [cite(0, 0, 1)];
- if (profile === 'maya') return [cite(0, 0, 1)];
+ if (profile === 'emily') return [cite(0, 0, 1)];
  return [];
 }
 
@@ -60,7 +60,7 @@ const recordTopics: Record<string, Topic[]> = {
  grace: [
   {
    match: /\b(?:falls?|fell|fallen|hip|discharge\w*|hospital|emergency|outstanding|happened|summary|summarize|overview)\b/,
-   text: 'Grandma fell on October 14 and was seen in Riverside’s emergency department with a left hip contusion. She stayed overnight for observation and returned to Salterra at Dunedin on October 16. Salterra did a safety review on October 20, Oakwood saw her on October 22, and Heart & Vascular reviewed her anticoagulation on November 4.\n\nStill outstanding: the meclizine discrepancy awaits prescriber review, and the physical therapy fall prevention evaluation hasn’t been arranged.',
+   text: 'Mom fell on October 14 and was seen in Riverside’s emergency department with a left hip contusion. She stayed overnight for observation and returned to Salterra at Dunedin on October 16. Salterra did a safety review on October 20, Oakwood saw her on October 22, and Heart & Vascular reviewed her anticoagulation on November 4.\n\nStill outstanding: the meclizine discrepancy awaits prescriber review, and the physical therapy fall prevention evaluation hasn’t been arranged.',
    citations: [cite(2, 4, 5, 6), cite(0, 5), cite(3, 2, 3, 4, 5), cite(1, 2)],
   },
   {
@@ -70,7 +70,7 @@ const recordTopics: Record<string, Topic[]> = {
   },
   {
    match: /\b(?:apixaban|blood thinner|anticoagula\w*|interact\w*|bleed\w*)\b/,
-   text: 'Grandma takes apixaban 5 mg twice daily, a blood thinner listed by Salterra, Heart & Vascular and Riverside. After her fall, Heart & Vascular reviewed her anticoagulation on November 4.\n\nAsk her cardiology team or pharmacist about bleeding risk. Do not stop or change prescribed medicines based on this chat.',
+   text: 'Mom takes apixaban 5 mg twice daily, a blood thinner listed by Salterra, Heart & Vascular and Riverside. After her fall, Heart & Vascular reviewed her anticoagulation on November 4.\n\nAsk her cardiology team or pharmacist about bleeding risk. Do not stop or change prescribed medicines based on this chat.',
    citations: [cite(0, 1), cite(1, 1, 2), cite(2, 1)],
   },
  ],
@@ -79,7 +79,7 @@ const recordTopics: Record<string, Topic[]> = {
   { match: /\b(?:grow\w*|height|weight|bmi|wellness|well.child|visit|summary|summarize|overview)\b/, text: 'At his November 17, 2026 well-child visit at Willow Pediatrics, Leo measured 51.5 in and 59.5 lb (BMI 15.8). Growth percentiles aren’t calculated in this demo.', citations: [cite(0, 1, 2)] },
   { match: /\b(?:wrist|sprain\w*|injur\w*|urgent care|ibuprofen)\b/, text: 'Leo was seen at Riverside urgent care for a wrist sprain on March 21, 2026, took ibuprofen as needed for a week, and had a recheck at Willow Pediatrics on April 2.', citations: [cite(1, 0, 1, 2)] },
  ],
- maya: [
+ emily: [
   { match: /\b(?:sleep\w*|hydrat\w*|water|headaches?|migraines?|trends?|summary|summarize|overview)\b/, text: 'Since your May 12 migraine follow-up, your monthly averages moved from 6.5 hours of sleep, 1,658 mL of water and 6 headache days in January to 7.1 hours, 2,271 mL and 3 headache days in November. Headache days were more likely after short-sleep and low-water days. This is a pattern in your own data, not a diagnosis.', citations: [cite(1, 0, 1, 2), cite(0, 2)] },
   { match: /\b(?:medications?|meds|sumatriptan|summary|summarize|overview)\b/, text: 'Oakwood lists sumatriptan 50 mg as needed for migraine. Check with your clinician before making changes.', citations: [cite(0, 0, 1)] },
   { match: /\b(?:visit|appointment|annual|physical|ask)\b/, text: 'Your 2027 annual preventive visit at Oakwood isn’t scheduled yet (due by February 15, 2027). Questions you could bring:\n• Is the sleep and hydration plan from May 12 still the right plan, given 3 headache days in November versus 6 in January?\n• How often should you use sumatriptan, and when should you call?\n• Should Oakwood keep receiving your wearable, nutrition and headache trend summary?\n\nThese are questions to discuss, not medical advice.', citations: [cite(0, 5, 2, 0), cite(1, 0, 1, 2)] },
@@ -92,7 +92,7 @@ const noteTopics = [
  /\b(?:goals?|exercise|walks?|walking)\b/,
  /\b(?:medications?|meds|taking|stopped|started)\b/,
 ];
-const commonWords = new Set('about after before could does from grace grandma have leo maya said should taking that their them there these they this what when which while will with would your'.split(' '));
+const commonWords = new Set('about after before could does from grace grandma have leo emily said should taking that their them there these they this what when which while will with would your'.split(' '));
 const keywords = (text: string) => normalize(text).match(/\b[a-z]{4,}\b/g)?.filter(word => !commonWords.has(word)) || [];
 
 function findNotes(question: string, notes: string[]) {

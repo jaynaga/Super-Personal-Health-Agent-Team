@@ -1,12 +1,14 @@
-# Strong demo
+# Star offline prototype demo
 
 ## Scope
+
+Open `/mockup` for this walkthrough, or `/mockup/mobile` for the phone-first prototype. The connected care workspace at `/` and `/mobile` uses Jacob's API and has a different workflow; see README.md.
 
 This is a UI mockup, not the full implementation in the supplied product specification. All records and responses are synthetic fixtures; no live SMART/OAuth, TEFCA, identity proofing, proxy document review, drug lookup, or AI APIs are connected. DEMO_MODE is effectively always on. State is kept in localStorage on this browser, not a clinical backend. The PDF is a real downloadable demo letter; it is not sent. FHIR export currently contains a synthetic Patient resource only, not the full clinical record. The hosted app requires network access; no offline service worker is registered.
 
 ## Exact 2–3 minute click path
 
-1. Strong opens as Maya on **My household**, without signing in. Click **Connect health records** to request her own EHR records. **Add a photo ID** → **Take a quick selfie** → **Continue** → **Search the network**. Show **SMART Health IT**, continue, and **Link multiple organizations at once**. Continue → **Retrieve records** and show the completed pull. Identity checks, provider authorization, and retrieval are all simulated. Click **Continue** through to the completion screen, then **Continue to Raj’s access**.
+1. Star opens as Maya on **My household**, without signing in. Click **Connect health records** to request her own EHR records. **Add a photo ID** → **Take a quick selfie** → **Continue** → **Search the network**. Show **SMART Health IT**, continue, and **Link multiple organizations at once**. Continue → **Retrieve records** and show the completed pull. Identity checks, provider authorization, and retrieval are all simulated. Click **Continue** through to the completion screen, then **Continue to Raj’s access**.
 2. Introduce Maya’s father Raj and her son Leo. In Raj’s **Access & consent**, click **Manage authorization**. Keep **Full access** and the one-year expiration. Click **Simulate invitation to Raj’s phone** → **Verify my identity** → **I’m Raj — approve access** → **Done**. Explain the second-device identity check is simulated.
 3. Click **Health records** → **Find my records**. In Verify, click **Add a photo ID** and **Take a quick selfie**. Continue.
 4. Click **Search the network**; three seeded matches appear. Continue. Authorize each facility, or **Link multiple organizations at once**. Continue.
@@ -26,7 +28,7 @@ This is a UI mockup, not the full implementation in the supplied product specifi
 ## Pitch slide content
 
 ### One family. One connected picture.
-Strong brings scattered health records into a single, source-linked view that families can understand and coordinate around.
+Star brings scattered health records into a single, source-linked view that families can understand and coordinate around.
 
 ### Path to production (proposed, not implemented)
 1. Start with hospital patient-access APIs and SMART on FHIR OAuth.

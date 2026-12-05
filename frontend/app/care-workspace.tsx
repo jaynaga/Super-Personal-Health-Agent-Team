@@ -151,7 +151,7 @@ function ConnectedWorkspace({ mobile }: { mobile: boolean }) {
     const id = existingId || (pending?.key === key && pending.text === text ? pending.id : crypto.randomUUID());
     pendingChat.current = { key, text, id };
     const sent = await act('Sending your message', async () => { await api.chat(profile, text, id); return 'Message saved to this profile.'; });
-    if (sent) { pendingChat.current = null; if (!existingId) setDraft(''); }
+    if (sent && scope.current === key) { pendingChat.current = null; setDraft(current => current.trim() === text ? '' : current); }
   }
 
   function taskCard(task: CareTask) {

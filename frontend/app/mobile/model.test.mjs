@@ -4,10 +4,21 @@ import { test } from 'node:test';
 
 // Next resolves extensionless TS imports; use the same model under Node's runner.
 registerHooks({ resolve(specifier, context, next) {
-  return next(specifier === '../data' && context.parentURL?.endsWith('/mobile/model.ts') ? '../data.ts' : specifier, context);
+  return next(['../data', '../chat'].includes(specifier) && context.parentURL?.endsWith('/mobile/model.ts') ? `${specifier}.ts` : specifier, context);
 } });
-const { issues, profiles } = await import('./model.ts');
+const { issues, profiles, answerQuestion } = await import('./model.ts');
 const raj = profiles.find(person => person.id === 'raj');
+
+test('mobile distinguishes routine stroke questions from current emergencies', () => {
+  for (const question of ['How can Dad prevent another stroke?', 'What about his past stroke?', 'He had a stroke last year.']) {
+    assert.notEqual(answerQuestion(question, raj).emergency, true, question);
+  }
+  for (const question of ['Dad is having a stroke.', 'His face is drooping.', 'He is not breathing.']) {
+    const answer = answerQuestion(question, raj);
+    assert.equal(answer.emergency, true, question);
+    assert.equal(answer.sources, undefined);
+  }
+});
 
 test('mobile findings adapt resource references to the correct source facilities', () => {
   const expected = { dose: [0, 2], allergy: [0, 2], brand: [0, 1], stale: [0], code: [0, 2], stopped: [0, 2], name: [0, 1, 2], interaction: [0, 1] };

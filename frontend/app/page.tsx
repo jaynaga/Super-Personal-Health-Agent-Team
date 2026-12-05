@@ -160,7 +160,7 @@ export default function Home() {
  const canAccess=seededProfile&&canRead(selected);
  const teenProfile=person.age>=13&&person.age<18;
  const canViewTeenRecord=person.id===demoTeen.id&&canCoordinate(selected);
- const canViewAudit=canCoordinate(selected);
+ const canViewAudit=canRead(selected);
  const personFacilities=person.id==='raj'?facilities:person.id==='maya'?[{...facilities[2],count:16},facilities[0]]:[{...facilities[0],name:'Willow Pediatrics',short:'Willow Pediatrics',count:12},facilities[2]];
  const providers=personFacilities.map((facility,index)=>({facility,index}));
  const eligibleProviders=verified?.id===person.id?providers:[];

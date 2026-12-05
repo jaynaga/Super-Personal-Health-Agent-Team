@@ -1,26 +1,55 @@
-# Strong
+# Star frontend
 
-A clickable UI mockup for a calmer way to manage your family's health. All people, records, identity checks, network activity, and AI responses are synthetic simulations. No real clinical decisions or live integrations are provided.
+Star's Next.js web and phone-first interfaces use this repository's existing FastAPI care service. The Python application, static console, SQLite runtime, and authorization rules are preserved.
 
-## Run
+## Run the connected workspace
 
-Requires Node.js 20.9+.
+Use Python 3.11–3.14, uv, and Node.js 20.9+ (Node 24 is used for tests).
+
+From the repository root:
+
+```sh
+uv sync --locked
+uv run --locked python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+In another terminal, from frontend:
 
 ```sh
 npm ci
-npm run dev
+CARE_API_URL=http://127.0.0.1:8000 npm run dev
 ```
 
-Open http://localhost:3000. For a production build, run `npm run build` then `npm start`. `npm run typecheck` checks TypeScript.
+Open http://localhost:3000 or http://localhost:3000/mobile. CARE_API_URL enables a same-origin Next.js proxy at /care-api, forwarding requests including X-Acting-User to FastAPI. No CORS setting is needed for this option. Set the variable for both build and start in production.
 
-The mockup works without API keys. `DEMO_MODE=true` documents the intended demo configuration; this UI always uses seeded fixtures and never calls SMART, TEFCA, RxNav, or an AI API. Do not enter real health information. Browser-local demo changes can be cleared with Settings → Reset demo.
+Alternatively set NEXT_PUBLIC_CARE_API_URL to a browser-reachable API URL and configure the backend's CORS_ORIGINS to the frontend origin; see the root README. This public variable is embedded at build time. Do not put credentials in it.
 
-See DEMO_SCRIPT.md for the walkthrough and pitch content.
+Without either connection setting, the workspace displays a configuration screen, **not** local patient data or fabricated AI answers. Separate offline design prototypes remain explicitly available at /mockup and /mockup/mobile; their browser-local state is unrelated to the care service. The original mockup walkthrough is in DEMO_SCRIPT.md.
 
-## Repository layout and deployment
+## Connected behavior
 
-This directory is the standalone Strong web/mobile **UI mockup**, transferred from `jaynaga/concord` after the Strong rename. The existing Python application in the repository root is unchanged. This frontend uses synthetic fixtures and does **not** call the Python API; adding backend integration is separate work.
+- Identity and profile selection use /v1/identities and /v1/household. Every patient request carries X-Acting-User; restricted records cannot be selected. View-only caregivers cannot prepare, approve, dismiss, or confirm care requests.
+- Records, memory, conversations, timeline, insights, review runs, and tasks come from existing profile APIs and refresh every three seconds. Switching profiles clears the previous patient's view; failed refreshes retain a labeled last snapshot, except authorization failures, which clear it.
+- Chat sends idempotent client message IDs and supports retrying failed saved messages. Evidence opens the original source event.
+- Care actions use the existing flow: find options, prepare a slot, review the exact draft, approve its revision, simulate provider confirmation, and open a source-backed visit summary.
+- Presenter controls sync upstream fixtures, advance the persisted demo clock, or reset fictional profiles. They are hidden when backend demo mode is off. Care actions and identities remain synthetic.
 
-After this frontend is reviewed and merged, keep the existing Vercel project and public URLs, change its connected Git repository to `JacobisEpic/Super-Personal-Health-Agent-Team`, and set its Root Directory to `frontend`. Use the Next.js preset, `npm ci` to install, and `npm run build` to build; retain `main` as the production branch. Do not disconnect the working deployment until the frontend is present in the selected branch.
+## Checks
 
-The `/` and `/mobile` routes, original browser-storage namespaces, and seeded demo content are preserved. Run the Python app independently using the root README when needed; this directory does not replace its server or configuration.
+```sh
+npm run typecheck
+CARE_API_URL=http://127.0.0.1:8000 npm run build
+node --experimental-strip-types --test app/*.test.mjs app/mobile/*.test.mjs
+```
+
+The client smoke script exercises a running **disposable synthetic demo** backend, resetting its dataset. Start the backend above and then, from frontend, run:
+
+```sh
+CARE_SMOKE_URL=http://127.0.0.1:8000 node --experimental-strip-types scripts/care-smoke.mjs
+```
+
+Use http://localhost:3000/care-api instead to include the Next.js proxy. Do not run against a shared presentation in progress. Backend tests remain `uv run --locked python -m pytest -q -W error` from the repository root.
+
+## Deployment
+
+Keep the current Vercel demo on its working repository until this integration is reviewed. After merging into the deployment branch, set the Vercel Root Directory to frontend, use the Next.js preset and npm ci / npm run build, and set CARE_API_URL to an independently hosted, reachable synthetic FastAPI service. Vercel does not start the root Python service automatically. Verify /, /mobile, /care-api/health, and the permission-aware workflow before switching the public project. No production authentication or real clinical integrations are introduced here.

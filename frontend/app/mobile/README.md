@@ -1,8 +1,8 @@
-# Strong mobile demo
+# Star mobile UI prototype
 
-Open `/mobile` for the phone-first companion prototype. On a desktop it appears in a phone-sized frame; on a phone it fills the screen, with safe-area-aware bottom navigation.
+Open `/mockup/mobile` for the phone-first companion prototype. On a desktop it appears in a phone-sized frame; on a phone it fills the screen, with safe-area-aware bottom navigation.
 
-The mobile route and CSS module are separate from the web dashboard. It reuses the synthetic people, findings, and medication fixtures in `app/data.ts` but has independent browser-local state under `continuum-mobile-v1`; resetting mobile does not reset the web demo.
+The prototype and CSS module are separate from the connected care workspace at `/mobile`. The connected route uses Jacob's existing API; this prototype does not. It reuses the synthetic people, findings, and medication fixtures in `app/data.ts` but has independent browser-local state under `continuum-mobile-v1`; resetting mobile does not reset the web demo.
 
 Demo path: Home → Raj → review a finding → Ask → ask about ibuprofen → inspect both original sources → Care → save a note → More → Access & consent → simulate a limited grant → inspect allowed notes and audit history. Use Find records for the six-step simulated retrieval flow.
 

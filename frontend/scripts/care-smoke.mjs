@@ -1,0 +1,55 @@
+// Destructive only to the disposable mock demo: explicitly opt in with CARE_SMOKE_URL.
+import assert from 'node:assert/strict';
+import { createCareClient, CareApiError } from '../app/care-api.ts';
+
+const base = process.env.CARE_SMOKE_URL;
+assert.ok(base, 'Set CARE_SMOKE_URL to a disposable synthetic demo service. This script resets its data.');
+const maya = createCareClient(base, 'maya');
+const sarah = createCareClient(base, 'sarah');
+const health = await maya.health();
+assert.equal(health.demo_mode, true, 'Refusing to reset a non-demo service.');
+assert.equal(health.llm_mode, 'mock', 'Use mock mode; this smoke check must not call a live model.');
+assert.equal((await maya.identities()).length, 7);
+assert.equal((await maya.household()).profiles.find(p => p.id === 'raj').permissions.includes('act'), true);
+await maya.reset();
+
+const before = await maya.snapshot('raj', true);
+assert.ok(before.sources.length);
+assert.equal((await maya.source('raj', before.sources[0].id)).id, before.sources[0].id);
+await assert.rejects(sarah.snapshot('raj', true), error => error instanceof CareApiError && error.status === 403);
+await assert.rejects(createCareClient(base, '').household(), error => error instanceof CareApiError && error.status === 401);
+const ruth = (await sarah.household()).profiles.find(p => p.id === 'ruth');
+assert.deepEqual(ruth.permissions, ['view']);
+assert.ok((await sarah.snapshot('ruth', true)).sources.length);
+await assert.rejects(sarah.prepare('ruth', 'not-allowed', 'slot'), error => error instanceof CareApiError && error.status === 403);
+
+const messageId = `star-smoke-${crypto.randomUUID()}`;
+await maya.chat('raj', 'Dad prefers morning appointments.', messageId);
+await maya.chat('raj', 'Dad prefers morning appointments.', messageId);
+let snapshot = await maya.snapshot('raj', true);
+assert.equal(snapshot.messages.filter(m => m.role === 'user' && m.client_id === messageId).length, 1);
+assert.ok(snapshot.memory.some(m => m.category === 'preference' && /morning/i.test(m.content)));
+await maya.sync();
+await maya.advance();
+await maya.review('raj');
+snapshot = await maya.snapshot('raj', true);
+const task = snapshot.tasks.find(t => t.state === 'PROPOSED');
+assert.ok(task, 'Scheduled upstream sync and review must produce a follow-up proposal.');
+const found = await maya.coordinate('raj', task.id);
+assert.ok(found.options[0].matches_preference);
+await assert.rejects(maya.transition('raj', task, 'approve'), error => error instanceof CareApiError && error.status === 409);
+await maya.prepare('raj', task.id, found.options[0].slot_id);
+snapshot = await maya.snapshot('raj', true);
+const prepared = snapshot.tasks.find(t => t.id === task.id);
+assert.notEqual(prepared.revision, task.revision);
+assert.match(prepared.draft, /AM/);
+await maya.transition('raj', prepared, 'approve');
+assert.equal((await maya.snapshot('raj', true)).tasks.find(t => t.id === task.id).state, 'REQUESTED');
+await maya.confirm('raj', task.id);
+snapshot = await maya.snapshot('raj', true);
+assert.equal(snapshot.tasks.find(t => t.id === task.id).state, 'RESOLVED');
+const summary = await maya.visitSummary('raj', task.id);
+assert.ok(summary.appointment);
+assert.ok(summary.items.length);
+for (const item of summary.items) assert.ok(snapshot.sources.some(s => s.id === item.source_id));
+console.log('PASS: API client, actor authorization, view-only access, idempotent chat, source-backed memory, scheduling, revision-gated approval, confirmation, visit summary.');

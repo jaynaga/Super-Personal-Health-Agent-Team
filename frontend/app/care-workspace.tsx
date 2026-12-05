@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Activity, ArrowUpRight, Bell, CalendarDays, ChevronRight, FileHeart, FileText, Heart, House, Star, Loader2, LockKeyhole, MessageCircle, Phone, RefreshCw, Send, ShieldCheck, Sparkles, UsersRound, X } from 'lucide-react';
 import { careApiConfigured, careApiUrl, CareApiError, createCareClient, type CareTask, type Coordination, type Health, type Household, type Identity, type Snapshot, type Source, type VisitSummary } from './care-api';
 import { canRetrySavedMessage, savedMessageActor } from './care-messages';
+import { careStamp as stamp } from './care-dates';
 import WearableDashboard from './care-wearable-dashboard';
 import CareDialogContent, { type CareModal } from './care-dialog-content';
 import s from './care-workspace.module.css';
@@ -15,7 +16,6 @@ const views = [{ id: 'home', label: 'My household', icon: House }, { id: 'record
 const pretty = (value: string) => value.replaceAll('_', ' ').toLowerCase().replace(/^./, c => c.toUpperCase());
 const nameFirst = (value: string) => value.split(' ')[0];
 const initials = (value: string) => value.split(' ').map(x => x[0]).slice(0, 2).join('');
-const stamp = (value?: string) => { if (!value) return 'Not recorded'; const date = new Date(value); return Number.isNaN(date.getTime()) ? value : date.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); };
 const humanState = (value: string) => ({ PROPOSED: 'Needs your review', REQUESTED: 'Request sent', RESOLVED: 'Appointment confirmed', DISMISSED: 'Dismissed' }[value] || pretty(value));
 const failure = (error: unknown) => error instanceof Error ? error.message : 'The care service could not complete this request.';
 

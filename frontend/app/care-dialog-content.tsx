@@ -1,9 +1,9 @@
 import type { CareTask, Source, VisitSummary, VoiceCall } from './care-api';
+import { careStamp as stamp } from './care-dates';
 import { ArrowUpRight, FileText, Phone } from 'lucide-react';
 import s from './care-workspace.module.css';
 
 export type CareModal = { kind: 'source'; value: Source } | { kind: 'summary'; value: VisitSummary } | { kind: 'approval'; value: CareTask } | { kind: 'voice'; value: VoiceCall };
-const stamp = (value: string) => new Date(value).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 const pretty = (value: string) => value.replaceAll('_', ' ');
 export default function CareDialogContent({ modal, name, actor, ready, canAct, voiceEnabled, onClose, onSource, onApprove }: {
   modal: CareModal; name: string; actor: string; ready: boolean; canAct: boolean; voiceEnabled: boolean;
